@@ -1,0 +1,1873 @@
+<!--
+  @file help.html
+  @author Ravi Shankar Kumar
+  @copyright Copyright (c) 2026 Ravi Shankar Kumar
+  @license GPL-3.0-only
+  SPDX-License-Identifier: GPL-3.0-only
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curlio Documentation</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root { --bg: #F6F7F2; --bg2: #EEF1EC; --text: #172B2A; --text-muted: #637472; --accent: #006D68; --h2: #006D68; --h3: #8A6A18; --code-bg: #EEF1EC; --kbd-bg: #FFFFFF; --kbd-border: #D8E0DC; --kbd-text: #172B2A; --th-bg: #EEF1EC; --th-text: #006D68; --border: #D8E0DC; --td-border: #E3E8E4; --toc-bg: #FFFFFF; --toc-border: #D8E0DC; --toc-hover: #EEF6F3; --link: #006D68; }
+  [data-theme="dark"] { --bg: #152322; --bg2: #253534; --text: #F1F5F1; --text-muted: #A8B8B4; --accent: #6DC6BC; --h2: #6DC6BC; --h3: #E5B94C; --code-bg: #253534; --kbd-bg: #1C2B2A; --kbd-border: #354846; --kbd-text: #F1F5F1; --th-bg: #253534; --th-text: #6DC6BC; --border: #354846; --td-border: #2C3C3A; --toc-bg: #1C2B2A; --toc-border: #354846; --toc-hover: #253B39; --link: #83D2C8; }
+  body { font-family: "Avenir Next", "DM Sans", "Segoe UI", sans-serif; background: var(--bg); color: var(--text); padding: 32px clamp(16px, 4vw, 40px); line-height: 1.6; width: 100%; max-width: 1000px; margin-inline: auto; overflow-wrap: anywhere; }
+  h2[id] { scroll-margin-top: 80px; }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  h1 { font-size: 24px; color: var(--accent); margin-bottom: 4px; }
+  h1 small { font-size: 13px; color: #888; font-weight: 400; }
+  h2 { font-size: 17px; color: var(--h2); margin: 32px 0 10px; padding-bottom: 4px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 14px; color: var(--h3); margin: 16px 0 6px; }
+  p, li { font-size: 13px; color: var(--text-muted); }
+  ul { padding-left: 20px; margin: 6px 0; }
+  li { margin: 3px 0; }
+  code { background: var(--code-bg); padding: 1px 5px; border-radius: 3px; font-size: 12px; color: var(--text); }
+  pre { background: var(--code-bg); padding: 8px 12px; border-radius: 4px; font-size: 11px; margin: 4px 0; overflow-x: auto; }
+  .kbd { display: inline-block; background: var(--kbd-bg); border: 1px solid var(--kbd-border); border-radius: 3px; padding: 1px 6px; font-size: 11px; font-family: monospace; color: var(--kbd-text); }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 13px; }
+  td pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  th { text-align: left; padding: 6px 10px; background: var(--th-bg); color: var(--th-text); border-bottom: 1px solid var(--border); }
+  td { padding: 5px 10px; border-bottom: 1px solid var(--td-border); }
+  .toc { background: var(--toc-bg); border: 1px solid var(--toc-border); border-radius: 8px; padding: 16px 20px; margin: 16px 0 24px; container-type: inline-size; }
+  .toc-title { font-size: 14px; font-weight: 600; color: var(--accent); margin-bottom: 10px; }
+  @container (min-width: 560px) {
+    .toc-columns { display: grid; grid-auto-flow: column; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(var(--toc-rows, 13), auto); column-gap: 40px; row-gap: 2px; }
+  }
+  .toc ol { padding-left: 28px; margin: 0; }
+  .toc ol li { margin: 0; padding-left: 2px; min-width: 0; }
+  .toc ol li::marker { font-weight: 600; color: var(--accent); font-size: 12px; }
+  .toc ol li a { font-size: 12px; color: var(--text-muted); display: flex; gap: 6px; padding: 3px 6px; border-radius: 4px; transition: background 0.15s; }
+  .toc ol li a:hover { background: var(--toc-hover); text-decoration: none; color: var(--accent); }
+  .toc ol li a:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .back-to-top { font-size: 11px; color: var(--text-muted); float: right; margin-top: -20px; }
+  .back-to-top:hover { color: var(--accent); }
+  .tag { display: inline-block; font-size: 9px; font-weight: 600; padding: 1px 5px; border-radius: 3px; margin-left: 4px; vertical-align: middle; }
+  .tag-new { background: #e8f5e9; color: #2e7d32; }
+  [data-theme="dark"] .tag-new { background: #1b3a1b; color: #81c784; }
+  /* Search */
+  .doc-search { position: sticky; top: 0; z-index: 100; background: var(--bg); padding: 10px 0 8px; margin: 0 0 8px; border-bottom: 1px solid var(--border); }
+  .doc-search-wrap { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .doc-search input { flex: 1 1 180px; min-width: 0; padding: 7px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; background: var(--bg2); color: var(--text); outline: none; transition: border-color 0.15s; }
+  .doc-search input:focus { border-color: var(--accent); }
+  .doc-search-info { font-size: 11px; color: var(--text-muted); white-space: nowrap; }
+  .doc-search-clear { background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 16px; padding: 2px 6px; border-radius: 4px; }
+  .doc-search-clear:hover { background: var(--code-bg); color: var(--text); }
+  .doc-search-nav { background: none; border: 1px solid var(--border); color: var(--text-muted); cursor: pointer; font-size: 13px; padding: 3px 8px; border-radius: 4px; font-weight: 600; }
+  .doc-search-nav:hover { background: var(--code-bg); color: var(--text); }
+  .doc-search-nav:disabled { opacity: 0.3; cursor: default; }
+  .search-highlight { background: #fff59d; }
+  [data-theme="dark"] .search-highlight { background: #5c5c00; color: #fff; }
+  .search-hidden { display: none !important; }
+</style>
+</head>
+<body>
+  <h1 id="top">Curlio Documentation <small id="app-version"></small></h1>
+  <p style="margin-bottom: 12px; font-size: 12px; color: var(--text-muted);">A modern, elegant REST &amp; WebSocket API client for macOS, Windows, and Linux.</p>
+
+  <!-- Search Bar -->
+  <div class="doc-search" id="doc-search">
+    <div class="doc-search-wrap">
+      <input type="text" id="doc-search-input" placeholder="Search documentation... (⌘F)" spellcheck="false" autocomplete="off" />
+      <span class="doc-search-info" id="doc-search-info"></span>
+      <button class="doc-search-nav" id="doc-search-prev" title="Previous match" style="display:none;" disabled>&#9650;</button>
+      <button class="doc-search-nav" id="doc-search-next" title="Next match" style="display:none;" disabled>&#9660;</button>
+      <button class="doc-search-clear" id="doc-search-clear" title="Clear search" style="display:none;">&#10005;</button>
+    </div>
+  </div>
+
+  <!-- Table of Contents -->
+  <nav class="toc" aria-labelledby="toc-title">
+    <div class="toc-title" id="toc-title">&#x1F4D6; Table of Contents</div>
+      <ol class="toc-columns">
+        <li><a href="#getting-started">Getting Started</a></li>
+        <li><a href="#making-requests">Making Requests</a></li>
+        <li><a href="#authentication">Authentication</a></li>
+        <li><a href="#oauth2">OAuth 2.0</a></li>
+        <li><a href="#environment-variables">Environment Variables</a></li>
+        <li><a href="#url-bar">URL Bar &amp; Autocomplete</a></li>
+        <li><a href="#response-viewer">Response Viewer</a></li>
+        <li><a href="#collections">Collections &amp; Workspace</a></li>
+        <li><a href="#history">History</a></li>
+        <li><a href="#postman">Postman Compatibility</a></li>
+        <li><a href="#collection-runner">Collection Runner</a></li>
+        <li><a href="#request-chaining">Request Chaining</a></li>
+        <li><a href="#websocket">WebSocket Tester</a></li>
+        <li><a href="#cookies">Cookie Manager</a></li>
+        <li><a href="#code-generator">Code Generator &amp; Copy As</a></li>
+        <li><a href="#collection-settings">Collection Settings &amp; Examples</a></li>
+        <li><a href="#scripts">Scripts &amp; Testing</a></li>
+        <li><a href="#settings">Settings</a></li>
+        <li><a href="#shortcuts">Keyboard Shortcuts</a></li>
+        <li><a href="#devtools">DevTools Panel</a></li>
+        <li><a href="#graphql">GraphQL Support</a></li>
+        <li><a href="#ai-assistant">AI Assistant</a></li>
+        <li><a href="#terminal-cli">Terminal Command (CLI)</a></li>
+        <li><a href="#all-features">All Features</a></li>
+        <li><a href="#changelog">Changelog</a></li>
+      </ol>
+  </nav>
+
+  <!-- 1. Getting Started -->
+  <h2 id="getting-started">1. Getting Started</h2>
+  <h3>Making Your First Request</h3>
+  <ul>
+    <li>Select an HTTP method (GET, POST, etc.) from the dropdown</li>
+    <li>Type or paste a URL in the URL bar</li>
+    <li>Press <span class="kbd">Enter</span> or click <strong>Send</strong></li>
+    <li>The response appears below with status, timing, and body</li>
+  </ul>
+  <h3>Workspace Layout</h3>
+  <p>Shared compact controls use consistent spacing, keyboard focus outlines, and higher-contrast text. Primary Send and Save actions stand out from secondary tools. Reduced-motion preferences disable decorative animation and smooth workspace-tab scrolling.</p>
+  <p>Compact workspace tabs distinguish the active view, keep request method badges and unsaved indicators visible, and show full names and URLs in tooltips. Use arrow keys or Home/End to navigate tabs and Delete to close the focused tab; unsaved requests still require confirmation. Tooltips also work on keyboard focus and dismiss with Escape. Narrow tab bars scroll and compact their actions without removing controls.</p>
+  <p>The compact request configuration tab bar uses tighter spacing and badges to leave more room for the editor. Tabs stay on one row and scroll in narrow panes; use arrow keys, Home, or End to navigate REST and GraphQL tabs.</p>
+  <p>Use the layout button in the bottom bar beside the SSL indicator, or <strong>Settings &gt; Editor</strong>, to choose stacked or side-by-side panes. Layout and divider position are saved. Side-by-side automatically stacks when the workspace is narrower than 760px, then returns when there is enough room.</p>
+  <p>Drag the divider or focus it and use the arrow keys along its resize direction to move in 5% steps. Home and End set the request pane to 20% and 80%; double-click sets equal panes. The compact collection tree highlights the selected request and shows actions on hover or keyboard focus. Response tabs, metrics, and actions share a compact single row. In smaller panes, action labels collapse to icons with tooltips and accessible names, and tabs scroll when needed. Very narrow panes regroup the controls to keep every action available.</p>
+  <ul>
+    <li><strong>Left sidebar</strong> &#8212; Collections &amp; folders, History, Search, and footer menu (&#8230;) for Environments, Cookie Manager &amp; Settings</li>
+    <li><strong>Top</strong> &#8212; Tab bar for multiple open requests + Environment dropdown</li>
+    <li><strong>Middle</strong> &#8212; URL bar + Request editor (Params, Headers, Body, Auth, Variables)</li>
+    <li><strong>Bottom</strong> &#8212; Response viewer (Body, Headers, Info) and DevTools panel (Console, Network, Cookies)</li>
+  </ul>
+  <h3>Saving Your Work</h3>
+  <ul>
+    <li>Click the save icon next to Send to save a request. An orange dot on the icon and tab indicates unsaved changes</li>
+    <li>Name your request and choose a folder (supports nested folders)</li>
+    <li>Click any saved request to reload it into a tab</li>
+    <li>Save changes to an existing request to update its collection entry</li>
+    <li><strong>Name Validation</strong> <span class="tag tag-new">NEW</span> &#8212; Request name is validated (max 200 characters) with inline error messages and a disabled confirm button when invalid</li>
+    <li><strong>Smart Default Name</strong> <span class="tag tag-new">NEW</span> &#8212; When saving a new request, the Save dialog pre-fills a URL-derived name (e.g., <code>GET /api/users</code>) instead of the generic &#8220;New Request&#8221;. Custom names you&#8217;ve already set are preserved</li>
+  </ul>
+  <h3>Tab Session Persistence</h3>
+  <p>All open tabs, their request data, and responses are automatically saved and restored when you reopen the app. No work is lost between sessions.</p>
+  <p>Unsaved request drafts show a tab indicator, and closing one or several unsaved tabs asks for confirmation. Use the tab-bar reopen button or <span class="kbd">Cmd/Ctrl+Shift+T</span> to restore the last closed request. The command palette also lists recently closed requests. Up to ten closed request drafts are retained during the current session only; their response bodies are not retained.</p>
+  <a class="back-to-top" href="#top">&#8593; Top</a>
+
+  <!-- 2. Making Requests -->
+  <h2 id="making-requests">2. Making Requests</h2>
+  <h3>HTTP Methods</h3>
+  <table>
+    <tr><td><code>GET</code></td><td>Retrieve data from a server</td></tr>
+    <tr><td><code>POST</code></td><td>Send data to create a resource</td></tr>
+    <tr><td><code>PUT</code></td><td>Replace an entire resource</td></tr>
+    <tr><td><code>PATCH</code></td><td>Partially update a resource</td></tr>
+    <tr><td><code>DELETE</code></td><td>Remove a resource</td></tr>
+    <tr><td><code>HEAD</code></td><td>Same as GET but returns only headers</td></tr>
+    <tr><td><code>OPTIONS</code></td><td>Check what methods the server supports</td></tr>
+  </table>
+  <h3>Query Parameters (Params tab)</h3>
+  <p>Add key-value pairs that get appended to the URL. Toggle the checkbox to enable/disable each param.</p>
+  <ul>
+    <li><strong>Bulk Edit</strong> &#8212; Click the bulk-edit icon to switch to plaintext mode (<code>key: value</code> per line, prefix with <code>//</code> to disable)</li>
+    <li><strong>Description Column</strong> &#8212; Toggle the info icon to add optional notes per row</li>
+    <li><strong>Active Count</strong> &#8212; Toolbar shows the number of enabled, non-empty params</li>
+  </ul>
+  <h3>Headers (Headers tab)</h3>
+  <p>Add custom HTTP headers. Common ones: Content-Type, Authorization, Accept. Some are set automatically.</p>
+  <ul>
+    <li><strong>Header Autocomplete</strong> &#8212; Start typing a header name to see intelligent suggestions with context-aware value completions</li>
+    <li><strong>Bulk Edit</strong> &#8212; Switch to plaintext mode for fast multi-header editing</li>
+    <li><strong>Description Column</strong> &#8212; Optional notes per header row</li>
+    <li><strong>Active Count</strong> &#8212; Toolbar shows how many headers are active</li>
+  </ul>
+  <h3>Request Body (Body tab)</h3>
+  <ul>
+    <li><strong>None</strong> &#8212; No body (default for GET)</li>
+    <li><strong>JSON</strong> &#8212; Send JSON data with syntax highlighting (auto-sets Content-Type)</li>
+    <li><strong>XML</strong> &#8212; Send XML data with syntax highlighting</li>
+    <li><strong>Text</strong> &#8212; Send plain text</li>
+    <li><strong>Form</strong> &#8212; URL-encoded form data (per-field JSON/Text toggle with beautify)</li>
+    <li><strong>Multipart</strong> &#8212; File uploads and form fields together</li>
+  </ul>
+  <p>The body editor uses <strong>CodeMirror 6</strong> with syntax highlighting, line numbers, code folding, bracket matching, and integrated search (Cmd+F) with match count.</p>
+  <ul>
+    <li><strong>Beautify</strong> &#8212; Click to auto-format/prettify JSON</li>
+    <li><strong>Minify</strong> &#8212; Click to compress JSON into a single line</li>
+    <li><strong>Search</strong> &#8212; Press Cmd+F to search within the body with &#8220;X of Y&#8221; match counter</li>
+    <li><strong>JSON Linting</strong> <span class="tag tag-new">NEW</span> &#8212; Inline error markers and wavy underlines when JSON is malformed. Red SVG circle dots in the left gutter mark error lines, with hover tooltips showing the error message. Ignores <code>{{variable}}</code> template placeholders so they don&#8217;t trigger false positives</li>
+    <li><strong>Indent Guides</strong> <span class="tag tag-new">NEW</span> &#8212; Vertical lines showing nesting depth for JSON and XML structures</li>
+    <li><strong>Rectangular Selection</strong> <span class="tag tag-new">NEW</span> &#8212; Hold <span class="kbd">Alt</span> and drag to select a column of text, useful for copying aligned values</li>
+    <li><strong>Scroll Past End</strong> <span class="tag tag-new">NEW</span> &#8212; The last line can scroll to the middle of the viewport for comfortable editing</li>
+    <li><strong>Vim Keybindings</strong> <span class="tag tag-new">NEW</span> &#8212; Optional Vim-style modal editing, toggled in Settings &gt; Editor</li>
+    <li><strong>Custom Tab Size</strong> <span class="tag tag-new">NEW</span> &#8212; Choose 2, 4, or 8 spaces per indent level in Settings &gt; Editor</li>
+    <li><strong>Active Line Highlight</strong> <span class="tag tag-new">NEW</span> &#8212; The cursor row and its line number are subtly highlighted</li>
+    <li><strong>Line Count</strong> &#8212; Displayed in the body toolbar</li>
+    <li><strong>Body Size</strong> &#8212; Shown in the request tab bar (e.g., 1.2 KB)</li>
+    <li><strong>Form Detection Hint</strong> &#8212; When body text looks like <code>key=value&amp;key2=value2</code>, a hint banner offers one-click conversion to Form mode</li>
+  </ul>
+  <h3>Tab Badges</h3>
+  <p>Request tabs show contextual badges:</p>
+  <ul>
+    <li><strong>Params / Headers</strong> &#8212; Active item count (e.g., &#8220;3&#8221;)</li>
+    <li><strong>Body</strong> &#8212; Body type label (JSON, XML, Form, Multipart)</li>
+    <li><strong>Auth</strong> &#8212; Auth mode label (Bearer, Basic, Key, OAuth 2.0)</li>
+    <li><strong>Docs</strong> &#8212; A dot indicator (&#8226;) when the request has a description</li>
+    <li><strong>Scripts</strong> <span class="tag tag-new">NEW</span> &#8212; A dot indicator (&#8226;) when pre-request or post-response scripts are defined</li>
+    <li><strong>Variables</strong> &#8212; Active chain variable extraction rule count</li>
+  </ul>
+  <a class="back-to-top" href="#top">&#8593; Top</a>
+
+  <!-- 3. Authentication -->
+  <h2 id="authentication">3. Authentication</h2>
+  <p>Configure auth in the <strong>Auth</strong> tab of the request editor.</p>
+  <h3>Bearer Token</h3>
+  <p>Used by OAuth 2.0, JWT-based APIs. Paste your token &#8212; Curlio adds <code>Authorization: Bearer &lt;token&gt;</code>.</p>
+  <h3>Basic Auth</h3>
+  <p>Enter username and password. Curlio Base64-encodes them and sends <code>Authorization: Basic &lt;encoded&gt;</code>.</p>
+  <h3>API Key</h3>
+  <p>Enter key name and value, then choose where to send it: as a Header or as a Query Param.</p>
+  <h3>Inherit from Collection <span class="tag tag-new">NEW</span></h3>
+  <p>Select <strong>Inherit from Collection</strong> to use the authentication configured on the parent collection. A preview panel shows the inherited auth type badge and masked credential fields, so you can verify what will be sent without navigating to collection settings.</p>
+  <h3>Collection-Level Auth <span class="tag tag-new">NEW</span></h3>
+  <p>Set default authentication for an entire collection in <strong>Collection Settings</strong> (right-click a collection &#8594; Settings). Any request with auth type &#8220;Inherit from Collection&#8221; will use this authentication. Supports Bearer, Basic, API Key, and OAuth 2.0.</p>
+  <a class="back-to-top" href="#top">&#8593; Top</a>
+
+  <!-- 4. OAuth 2.0 -->
+  <h2 id="oauth2">4. OAuth 2.0 <span class="tag tag-new">NEW</span></h2>
+  <p>Full OAuth 2.0 support with three grant types. Select <strong>OAuth 2.0</strong> in the Auth tab.</p>
+  <h3>Grant Types</h3>
+  <table>
+    <tr><th>Grant Type</th><th>Use Case</th></tr>
+    <tr><td>Authorization Code (PKCE)</td><td>Web/mobile apps &#8212; opens a browser for user login, uses PKCE for security</td></tr>
+    <tr><td>Client Credentials</td><td>Server-to-server &#8212; uses client ID + secret, no user interaction</td></tr>
+    <tr><td>Password</td><td>Legacy &#8212; sends username + password directly to the token endpoint</td></tr>
+  </table>
+  <h3>Configuration</h3>
+  <ul>
+    <li><strong>Auth URL</strong> &#8212; Authorization endpoint (for auth code grant)</li>
+    <li><strong>Token URL</strong> &#8212; Token endpoint (required for all grants)</li>
+    <li><strong>Client ID / Secret</strong> &#8212; OAuth client credentials</li>
+    <li><strong>Scope</strong> &#8212; Space-separated list of requested scopes</li>
+    <li><strong>Audience</strong> &#8212; Optional audience parameter</li>
+  </ul>
+  <h3>Token Management</h3>
+  <ul>
+    <li><strong>Get New Token</strong> &#8212; Initiates the OAuth flow and stores the access token</li>
+    <li><strong>Refresh Token</strong> &#8212; Uses the refresh token to obtain a new access token</li>
+    <li><strong>Auto-Refresh</strong> &#8212; Before each send, Curlio checks if the token is about to expire (30s buffer) and auto-refreshes it</li>
+    <li><strong>Token Display</strong> &#8212; Shows access token preview, token type, and expiry status</li>
+    <li><strong>Clear Token</strong> &#8212; Remove stored tokens</li>
+  </ul>
+  <a class="back-to-top" href="#top">&#8593; Top</a>
+
+  <!-- 5. Environment Variables -->
+  <h2 id="environment-variables">5. Environment Variables</h2>
+  <h3>Overview</h3>
+  <p>Environments let you define variables that are substituted into your requests at send time. Create environments like Dev, Staging, and Production with different variable values.</p>
+  <h3>Managing Environments</h3>
+  <p>Search either environment activation picker by name, then choose a value to activate it for requests. Arrow keys navigate choices; Enter activates and Escape closes the picker. Globals are always active and do not appear as an activation choice. <strong>Edit environments</strong> opens the editor without changing the active environment. Environment edits apply automatically; collection settings instead display pending changes beside explicit Save/Discard controls.</p>
+  <ul>
+    <li>Open the <strong>Environment Manager</strong> from the sidebar footer menu (&#8230;) &#8594; Environments</li>
+    <li>Choose an environment from the left list; edit its variables in the main panel and select the active environment from the panel header</li>
+    <li>Click <strong>+</strong> to create a new environment</li>
+    <li>Add variables with key-value pairs and toggle them on/off</li>
+    <li><strong>Initial Value / Current Value</strong> &#8212; Initial values are included in exported environment files. Current values are saved locally and used by requests, variable substitution, and scripts. When a current value is empty or missing, its initial value is used instead. Existing variables start with the same value in both columns</li>
+    <li><strong>Reset Current Value</strong> &#8212; Use the reset action on a variable row to copy its initial value into its current value. Secret masking applies to both columns</li>
+    <li>Select the active environment from the dropdown in the tab bar</li>
+    <li><strong>Duplicate</strong> &#8212; Clone an entire environment with one click</li>
+    <li><strong>Delete Confirmation</strong> &#8212; Modal confirmation before permanently removing an environment</li>
+    <li><strong>Variable Count Badges</strong> &#8212; Sidebar shows how many variables each environment has</li>
+  </ul>
+  <h3>Colors &amp; Icons</h3>
+  <p>Customize each environment with a color badge (40 colors in an 8&#215;5 grid) and an emoji icon (40 icons in an 8&#215;5 grid) for quick visual identification.</p>
+  <h3>Secret Variables</h3>
+  <ul>
+    <li>Mark individual variables as <strong>secret</strong> &#8212; values are masked with dots</li>
+    <li>The row eye action marks or unmarks a variable as secret; the global show/hide toggle controls value visibility</li>
+    <li>Use the global show/hide toggle to reveal or mask all secrets at once</li>
+    <li>When OS-backed storage is available, newly marked secrets are encrypted through Electron safeStorage. Availability depends on the operating system and its configured secret service</li>
+    <li><strong>Known limitation:</strong> OS-backed secret fields may appear blank when loaded or edited. Do not rely on the editor to verify their values until this issue is fixed</li>
+    <li>Collection variables do not yet support OS-backed secret storage. Masking alone does not encrypt a collection variable</li>
+  </ul>
+  <h3>Variable Search</h3>
+  <p>Filter variables by name, initial value, or current value using the search bar in the variable toolbar. In Environment Comparison, choose Initial Values or Current Values to compare the corresponding column.</p>
+  <h3>Copy Variable Reference</h3>
+  <p>Click the copy icon on any variable to copy <code>{{varName}}</code> to your clipboard for quick pasting.</p>
+  <h3>Using Variables</h3>
+  <p>Use <code>{{variable_name}}</code> syntax in URLs, headers, body, auth fields, and query parameters. Variables are replaced from the active environment when you send a request.</p>
+  <h3>Variable Resolution Order</h3>
+  <p>When multiple variable sources define the same key, the following precedence applies (highest wins):</p>
+  <ol>
+    <li><strong>Dynamic variables</strong> &#8212; <code>{{$uuid}}</code>, <code>{{$timestamp}}</code>, etc.</li>
+    <li><strong>Environment variables</strong> &#8212; From the active environment</li>
+    <li><strong>Chain variables</strong> &#8212; Set at runtime via scripts or variable extraction</li>
+    <li><strong>Collection variables</strong> &#8212; From the collection/folder hierarchy (child overrides parent)</li>
+  </ol>
+  <p>Chain variables and environment variables take priority over collection variables, so you can use collection variables as defaults that scripts can override at runtime.</p>
+  <h3>Env Autocomplete</h3>
+  <p>Type <code>{{</code> in URL, headers, params, body, or auth fields to open ranked suggestions showing current values and their source. Prefix matches appear first. Use arrow keys to select, Enter or Tab to insert, and Escape to dismiss. Completing inside an existing reference replaces the whole reference without duplicate closing braces.</p>
+  <h3>Env Hover Preview</h3>
+  <p>Resolved references are highlighted green; unresolved references have red wavy underlines. Hover over a reference to see its effective value and source, or position the caret inside it in native fields. Secret values remain masked; an empty current value falls back to the initial value. Dynamic variables show descriptions because their values are generated at send time.</p>
+  <h3>Import &amp; Export Environments</h3>
+  <ul>
+    <li><strong>Import</strong> &#8212; Click the import icon. Supports Postman environment format and Curlio format.</li>
+    <li><strong>Export</strong> &#8212; Click the export icon on any environment. Saves in Postman-compatible format.</li>
+    <li><strong>Secret Preservation</strong> <span class="tag tag-new">NEW</span> &#8212; Importing a Postman environment preserves the <code>type: "secret"</code> flag, so secret variables remain masked after import</li>
+    <li><strong>Roundtrip Compatibility</strong> <span class="tag tag-new">NEW</span> &#8212; Export-all and re-import works correctly; the importer reads both <code>variables</code> and <code>values</code> array formats</li>
+  </ul>
+  <a class="back-to-top" href="#top">&#8593; Top</a>
+
+  <!-- 6. URL Bar -->
+  <h2 id="url-bar">6. URL Bar &amp; Autocomplete</h2>
+  <h3>URL Autocomplete</h3>
+  <p>As you type in the URL bar, fuzzy-matched suggestions appear from your history and saved collections. Click the paste icon on a suggestion to load the entire request (method, headers, body, auth).</p>
+  <h3>Send &amp; Cancel</h3>
+  <ul>
+    <li>Click <strong>Send</strong> or press <span class="kbd">Enter</span> to fire the request</li>
+    <li>While a request is in flight, the Send button turns into a red <strong>Cancel</strong> button</li>
+    <li>Click Cancel to immediately abort the request &#8212; works for both HTTP/1.1 and HTTP/2</li>
+    <li>Cancelled requests show &#8220;Request cancelled&#8221; in the response pane</li>
+  </ul>
+  <h3>Cross-Origin Credential Stripping <span class="tag tag-new">NEW</span></h3>
+  <p>When following redirects, Curlio automatically strips <code>Cookie</code> and <code>Authorization</code> headers on cross-origin redirects to prevent credential leaks.</p>
+  <h3>Env Variable Autocomplete in URL Bar</h3>
+  <ul>
+    <li>Type <code>{{</code> to open a dropdown of environment variables</li>
+    <li><strong>Secret Masking</strong> <span class="tag tag-new">NEW</span> &#8212; Secret variable values are shown as <code>&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;</code> in the autocomplete dropdown instead of exposing their raw value</li>
+    <li><strong>Smart Insertion</strong> <span class="tag tag-new">NEW</span> &#8212; Selecting a variable auto-inserts the closing <code>}}</code>; if <code>}}</code> already exists after the cursor, it skips instead of doubling</li>
+  </ul>
+  <h3>cURL Import</h3>
+  <ul>
+    <li>Copy a cURL command from a browser, docs, or terminal</li>
+    <li>Paste into the URL bar &#8212; Curlio auto-detects the cURL syntax</li>
+    <li>Method, URL, headers, body, and auth are filled in automatically</li>
+    <li>Right-click the URL bar &#8594; &#8220;Paste as cURL&#8221; to force cURL parsing</li>
+    <li>For stdin bodies such as <code>--data-binary @- &lt;&lt;'EOF'</code>, copy the complete command, inline body, and closing delimiter. Quoted/unquoted delimiters and tab-stripping <code>&lt;&lt;-</code> are supported. Shell expressions remain literal and are never executed.</li>
+    <li>In a GraphQL tab, cURL JSON envelopes populate the dedicated <strong>Query</strong>, <strong>Variables</strong>, and <strong>Operation Name</strong> fields while retaining GraphQL mode. <code>variables: null</code> is preserved; omitted variables reset to <code>{}</code> and an omitted operation name is cleared. REST tabs retain the JSON body. Invalid GraphQL envelopes, missing inline stdin data, or missing closing delimiters produce an import error without changing the existing request.</li>
+  </ul>
+  <a class="back-to-top" href="#top">&#8593; Top</a>
+
+  <!-- 7. Response Viewer -->
+  <h2 id="response-viewer">7. Response Viewer</h2>
+  <h3>Status Bar</h3>
+  <p>Shows status code, protocol (HTTP/1.1 or H2), response time, response size, and request size. Colors: green = 2xx, blue = 3xx, orange = 4xx, red = 5xx.</p>
+  <p>Open the status badge for additional response metrics. When a request fails, its error details and a <strong>Retry request</strong> action appear in the response pane. Large responses may default to Raw view and display a size notice.</p>
+  <h3>Body Tab</h3>
+  <ul>
+    <li><strong>Tree</strong> &#8212; Chrome DevTools-style collapsible JSON tree with disclosure triangles, indent guide lines, and lazy rendering for large arrays (100+ items). Hover any node to copy its JSONPath.</li>
+    <li><strong>Beautify</strong> &#8212; CodeMirror 6 read-only editor with syntax highlighting, line numbers, code folding, bracket matching, and cursor navigation</li>
+    <li><strong>Raw</strong> &#8212; CodeMirror 6 read-only editor showing the exact response body as received</li>
+    <li><strong>Preview</strong> &#8212; Renders HTML in a sandboxed iframe; images rendered inline</li>
+  </ul>
+  <h3>Editor Enhancements <span class="tag tag-new">NEW</span></h3>
+  <p>Both Beautify and Raw response views include:</p>
+  <ul>
+    <li><strong>Active Line Highlight</strong> &#8212; The cursor row and its line number gutter are subtly highlighted for easier navigation</li>
+    <li><strong>Indent Guides</strong> &#8212; Vertical indentation markers showing nesting depth in JSON, XML, and HTML responses</li>
+    <li><strong>Rectangular Selection</strong> &#8212; Hold <span class="kbd">Alt</span> and drag to select a column of text (e.g., a column of IDs from an array response)</li>
+    <li><strong>Scroll Past End</strong> &#8212; The last line can scroll to the middle of the viewport for comfortable reading</li>
+    <li><strong>Custom Tab Size</strong> &#8212; Indentation follows the tab size set in Settings &gt; Editor (2, 4, or 8 spaces)</li>
+  </ul>
+  <h3>JSON Hover Tooltip <span class="tag tag-new">NEW</span></h3>
+  <p>Hover over any value in a JSON response (Beautify or Raw) to see a tooltip with:</p>
+  <ul>
+    <li><strong>JSON Path</strong> &#8212; The full path to the value (e.g., <code>$.data[0].name</code>)</li>
+    <li><strong>Value Type</strong> &#8212; string, number, boolean, null, object, or array</li>
+    <li><strong>String Length</strong> &#8212; For string values, shows the character count (properly unescaped)</li>
+  </ul>
+  <h3>Binary &amp; File Downloads</h3>
+  <ul>
+    <li><strong>Binary Detection</strong> &#8212; Automatically detects binary responses (images, PDFs, archives, Office docs, audio, video, fonts, etc.)</li>
+    <li><strong>Download UI</strong> &#8212; Binary responses show a centered download area with file type, size, and a Save to File button</li>
+    <li><strong>Save Response</strong> &#8212; A download button in the toolbar lets you save <em>any</em> response to a file (binary or text)</li>
+    <li><strong>Smart Extensions</strong> &#8212; Saves with the correct file extension based on content type (55+ MIME types mapped)</li>
+  </ul>
+  <h3>Search (Cmd+F / Ctrl+F)</h3>
+  <p>Press <span class="kbd">Cmd+F</span> (Mac) or <span class="kbd">Ctrl+F</span> to open the integrated CodeMirror search panel in Beautify or Raw mode. Features include:</p>
+  <ul>
+    <li>&#8220;X of Y&#8221; match counter showing current position and total matches (up to 999)</li>
+    <li>Next / Previous buttons to jump between matches</li>
+    <li>Toggle options: Match Case, Regex, By Word</li>
+    <li>Click the magnifying glass icon in the toolbar to toggle the search panel</li>
+    <li>Press <span class="kbd">Esc</span> to close the search panel</li>
+  </ul>
+  <h3>JSON Context Menu</h3>
+  <p>Right-click in the code viewer when viewing JSON responses to access:</p>
+  <ul>
+    <li><strong>Copy Path</strong> &#8212; Copies the JSONPath at the cursor position (e.g., <code>$.data[0].name</code>)</li>
+    <li><strong>Copy Value</strong> &#8212; Copies the JSON value at the cursor position</li>
+  </ul>
+  <h3>Headers Tab</h3>
+  <ul>
+    <li><strong>Filter</strong> &#8212; Type in the filter bar to narrow response headers by name or value</li>
+    <li><strong>Copy Individual</strong> &#8212; Click the copy icon on any header row</li>
+    <li><strong>Copy All</strong> &#8212; One-click button to copy all response headers</li>
+  </ul>
+  <h3>Common Absent Headers <span class="tag tag-new">NEW</span></h3>
+  <p>Below the response headers, a collapsible <strong>&#8220;Common headers not in response&#8221;</strong> section lists well-known HTTP response headers that the server did <em>not</em> include. Each absent header shows a brief description explaining its purpose. This helps identify missing security headers (e.g., <code>Strict-Transport-Security</code>, <code>Content-Security-Policy</code>), caching headers, and other commonly expected headers. The list respects the header filter &#8212; type in the filter bar to narrow absent headers too.</p>
+  <h3>Info Tab</h3>
+  <p>Detailed info: status, protocol, timing breakdown, sizes, server, encoding, cache-control, cookies count.</p>
+  <a class="back-to-top" href="#top">&#8593; Top</a>
+
+  <!-- 8. Collections -->
+  <h2 id="collections">8. Collections &amp; Workspace</h2>
+  <h3>Workspace</h3>
+  <p>Empty collections provide Create Collection and Import Collection actions. Empty history provides Create Request; filtered empty results offer Clear Search or Clear Filters. The response placeholder offers Send Request when a request URL is available.</p>
+  <ul>
+    <li>Click <strong>+ New</strong> in the sidebar header to open a dropdown menu with options to create a new Request, Collection, or Environment</li>
+    <li>Right-click a folder &#8594; <strong>Add Folder</strong> to create nested subfolders</li>
+    <li>Right-click a folder &#8594; <strong>Add Request</strong> to create a new request inside</li>
+    <li>Right-click a folder &#8594; <strong>Export</strong> to export as Postman-compatible JSON</li>
+    <li>Use the search bar to filter collections by name or URL</li>
+    <li>Rename folders by clicking the edit icon; delete with the trash icon</li>
+  </ul>
+  <h3>Command Palette &amp; Quick Search <span class="tag tag-new">NEW</span></h3>
+  <p>Press <span class="kbd">Cmd/Ctrl+K</span> or click Commands to search saved requests and history, switch environments, open tools or existing tabs, create requests, change the workspace layout, and recover closed tabs. Search requests by name, URL, method, headers, parameters, or body with fuzzy matching. Start with <code>&gt;</code> to show only commands. Navigate with arrow keys and Enter; Escape dismisses the palette and restores focus. With no query, workspace commands and recent history are shown.</p>
+  <h3>Collection Search &amp; Filter <span class="tag tag-new">NEW</span></h3>
+  <p>The inline search bar in the collections sidebar filters the entire collection tree (including nested folders and requests) by name, URL, or HTTP method with debounced input (150ms).</p>
+  <h3>Bulk Selection <span class="tag tag-new">NEW</span></h3>
+  <p>Enter bulk selection mode to select multiple requests across collections using checkboxes. Perform batch operations on the selected requests: delete, move to another folder, or export.</p>
+  <h3>Drag &amp; Drop Reordering</h3>
+  <p>Drag requests and folders to reorder them. Order is persisted across sessions via the database.</p>
+  <h3>Context Menus</h3>
+  <ul>
+    <li><strong>Request</strong> &#8212; Rename, Duplicate, Copy as cURL, Copy as&#8230; (12 languages), Move to&#8230;, Delete</li>
+    <li><strong>Folder</strong> &#8212; Add Request, Add Folder, Run Collection, Settings, Export, Rename, Delete</li>
+  </ul>
+  <a class="back-to-top" href="#top">&#8593; Top</a>
+
+  <!-- 9. History -->
+  <h2 id="history">9. History</h2>
+  <ul>
+    <li>Auto-saves your recent requests with full details</li>
+    <li>Click any entry to reload it into the current tab</li>
+    <li>Right-click a history item &#8594; <strong>Copy as cURL</strong> or <strong>Copy as&#8230;</strong> (12 languages)</li>
+    <li>Delete individual entries or clear all history</li>
+  </ul>
+  <h3>Lazy Loading <span class="tag tag-new">NEW</span></h3>
+  <p>History loads in pages of 50 entries for fast startup. Scroll to the bottom of the history list and click <strong>Show More</strong> to load older entries. Uses cursor-based pagination (timestamp cursor) to ensure no entries are skipped or duplicated even as new requests are added.</p>
+  <h3>History Filters <span class="tag tag-new">NEW</span></h3>
+  <p>Filter history entries by HTTP method (GET, POST, PUT, etc.) and response status (success or error). A filter dropdown in the history header lets you combine method and status filters. An active filter count badge shows how many filters are applied.</p>
+  <h3>History Entry Display</h3>
+  <ul>
+    <li><strong>Line 1</strong> &#8212; HTTP method badge (color-coded) and request URL</li>
+    <li><strong>Line 2</strong> &#8212; Request name (if saved and not &#8220;New Request&#8221;)</li>
+    <li><strong>Line 3</strong> &#8212; Status dot (green/red), status code, response time, and relative timestamp</li>
+  </ul>
+  <p>All data is saved locally and persists across app restarts.</p>
+  <h3>Compare Executions</h3>
+  <p>Open a history entry&#8217;s actions menu and choose <strong>Compare with Previous</strong> to compare it with an earlier loaded entry with the same method and URL. The dialog shows timestamps, environment names, request changes, status, duration, and a response-body diff when both snapshots are available. Older entries may not contain response snapshots. If there is no earlier matching entry, no comparison is opened; load more history if necessary.</p>
+  <p>Response snapshots are stored locally and may contain sensitive response data. Delete history entries or clear history when they are no longer needed.</p>
+  <a class="back-to-top" href="#top">&#8593; Top</a>
+
+  <!-- 10. Postman -->
+  <h2 id="postman">10. Postman Compatibility</h2>
+  <h3>Importing Collections</h3>
+  <ul>
+    <li>Click <strong>Import</strong> in the Workspace header</li>
+    <li>Select a Postman Collection v2.0/v2.1 JSON file or a HAR 1.2 file</li>
+    <li>Nested folders, requests, headers, body types, query params, and auth (Bearer, Basic, API Key) are preserved</li>
+    <li>Collection-level and folder-level auth inheritance is correctly imported</li>
+    <li>The collection appears in the sidebar with its full folder hierarchy</li>
+    <li><strong>Import Feedback</strong> <span class="tag tag-new">NEW</span> &#8212; Descriptive error messages distinguish between invalid JSON files and non-Postman collection files for easier troubleshooting</li>
+  </ul>
+  <h3>HAR Import <span class="tag tag-new">NEW</span></h3>
+  <p>Import HTTP Archive (HAR 1.2) files captured from browser DevTools or proxy tools.</p>
+  <ul>
+    <li>Click <strong>Import Collection / HAR</strong> in the sidebar and select a <code>.har</code> file</li>
+    <li>Auto-detected &#8212; the importer distinguishes HAR from Postman by inspecting the JSON structure (<code>log.entries</code>)</li>
+    <li>Extracts method, URL, query parameters, headers, and request body from each entry</li>
+    <li>Supports form-encoded, multipart, and raw body types</li>
+    <li>Detects Bearer and Basic authentication from <code>Authorization</code> headers</li>
+    <li>Filters out browser-internal headers (accept-encoding, connection, host, content-length, etc.)</li>
+    <li>Skips unsupported methods and deduplicates by method + URL (last entry wins)</li>
+    <li>Groups requests into folders by origin when entries span multiple hosts</li>
+    <li>Collection name derived from HAR page title, creator name, or defaults to &#8220;HAR Import&#8221;</li>
+    <li>Supported methods: GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS</li>
+  </ul>
+  <h3>Exporting Collections</h3>
+  <ul>
+    <li>Right-click any folder in the sidebar &#8594; <strong>Export</strong></li>
+    <li>Saves in Postman v2.1-compatible format with nested structure</li>
+    <li>Can be imported back into Postman or shared with teammates</li>
+  </ul>
+  <a class="back-to-top" href="#top">&#8593; Top</a>
+
+  <!-- 11. Collection Runner -->
+  <h2 id="collection-runner">11. Collection Runner</h2>
+  <p>Run every request in a collection sequentially, with configurable iterations, assertions, variable extraction, and retry logic. Right-click a collection folder &#8594; <strong>Run Collection</strong>, or click the play icon.</p>
+  <h3>Basic Configuration</h3>
+  <table>
+    <tr><th>Option</th><th>Description</th></tr>
+    <tr><td>Delay</td><td>Pause between requests in milliseconds (0&#8211;10,000)</td></tr>
+    <tr><td>Iterations</td><td>How many times to loop through the collection (1&#8211;100)</td></tr>
+    <tr><td>Retries</td><td>Automatic retry attempts on failure per request (0&#8211;5)</td></tr>
+    <tr><td>Stop on Failure</td><td>Halt the entire run if any request fails</td></tr>
+    <tr><td>Persist Responses</td><td>Keep full response bodies in memory (disable to save RAM on large runs)</td></tr>
+  </table>
+  <h3>Data-Driven Runs</h3>
+  <ul>
+    <li>Click <strong>Data File</strong> to import a CSV or JSON file</li>
+    <li>Each row becomes one iteration &#8212; column headers map to <code>{{variable}}</code> placeholders in your requests</li>
+    <li>The iteration count auto-adjusts to the number of data rows</li>
+    <li><strong>Sample Files</strong> &#8212; Click the <strong>Sample</strong> button next to Data File to download example CSV or JSON files showing the expected format</li>
+  </ul>
+  <h3>Data File Formats</h3>
+  <p><strong>CSV format</strong> &#8212; First row is headers, each subsequent row is one iteration:</p>
+  <pre><code>user_id,username,email,token
+1,alice,alice@example.com,tok_abc123
+2,bob,bob@example.com,tok_def456</code></pre>
+  <p><strong>JSON format</strong> &#8212; Array of objects, each object is one iteration:</p>
+  <pre><code>[
+  { "user_id": "1", "username": "alice", "email": "alice@example.com" },
+  { "user_id": "2", "username": "bob", "email": "bob@example.com" }
+]</code></pre>
+  <p>Use <code>{{column_name}}</code> in your request URLs, headers, or body to reference data file columns.</p>
+  <h3>Assertions (Test Conditions)</h3>
+  <p>Define pass/fail criteria for each request. Expand the <strong>Assertions</strong> section and click <strong>+</strong> to add rules.</p>
+  <table>
+    <tr><th>Assertion Type</th><th>Example</th></tr>
+    <tr><td>Status Code</td><td>Status code equals 200</td></tr>
+    <tr><td>Response Time</td><td>Response time is less than 500ms</td></tr>
+    <tr><td>Body Contains</td><td>Response body contains &#8220;success&#8221;</td></tr>
+    <tr><td>Body Not Contains</td><td>Response body does not contain &#8220;error&#8221;</td></tr>
+    <tr><td>Header Exists</td><td>Response has Content-Type header</td></tr>
+    <tr><td>Header Equals</td><td>Content-Type equals &#8220;application/json&#8221;</td></tr>
+    <tr><td>JSON Path</td><td><code>data.items[0].id</code> equals &#8220;42&#8221;</td></tr>
+  </table>
+  <p>Operators: <code>=</code>, <code>&#8800;</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&#8804;</code>, <code>&#8805;</code>.</p>
+  <h3>Variable Extraction (Response Chaining)</h3>
+  <p>Pull values from one response and inject them into subsequent requests within the same iteration.</p>
+  <ul>
+    <li>Expand the <strong>Extractions</strong> section and click <strong>+</strong></li>
+    <li>Set a variable name, source (Header or JSON Body), and path (e.g. <code>data.token</code>)</li>
+    <li>Extracted values are available as <code>{{varName}}</code> in later requests of the same iteration</li>
+  </ul>
+  <h3>Dependency Graph</h3>
+  <p>Use the <strong>Dependency Graph</strong> button in the runner configuration to inspect variable flow between requests. Select a request node to see the variables it produces and consumes and its incoming and outgoing dependencies. The graph is a visualization; configure extractions and request order in the runner or request editor, then use <strong>Run</strong> to execute them.</p>
+  <h3>Running &amp; Results</h3>
+  <ul>
+    <li>Click <strong>Run</strong> to start &#8212; a live progress bar and auto-scrolling list shows each request&#8217;s outcome</li>
+    <li>Result statuses: <strong style="color:#22c55e">Passed</strong>, <strong style="color:#ef4444">Failed</strong>, <strong style="color:#f59e0b">Error</strong>, <strong style="color:#6b7280">Skipped</strong></li>
+    <li>Each result shows status code, response time, size, retry count, and assertion pass/fail badges</li>
+    <li>Expand a result to see assertion details, response headers, and response body preview</li>
+    <li><strong>Filter Results</strong> &#8212; Use the filter dropdown to show only Passed, Failed, Errors, or Skipped</li>
+    <li><strong>Iteration Filter</strong> &#8212; When running multiple iterations, filter results by iteration number</li>
+  </ul>
+  <h3>Export Results</h3>
+  <ul>
+    <li>Check <strong>Include full responses in export</strong> before running to capture headers and bodies</li>
+    <li>Click <strong>Export JSON</strong> to download a complete run report</li>
+  </ul>
+  <h3>Run History</h3>
+  <ul>
+    <li>The last 20 runs per collection are saved automatically</li>
+    <li>Expand the <strong>Run History</strong> section to see past runs with timestamp, environment, iterations, and stats</li>
+    <li>Delete individual runs or clear all history</li>
+  </ul>
+  <a class="back-to-top" href="#top">&#8593; Top</a>
+
+  <!-- 12. Request Chaining -->
+  <h2 id="request-chaining">12. Request Chaining <span class="tag tag-new">NEW</span></h2>
+  <p>Extract values from one response and use them in subsequent requests &#8212; without the collection runner.</p>
+  <h3>Setting Up Chain Variables</h3>
+  <ul>
+    <li>Go to the <strong>Variables</strong> tab in the request editor</li>
+    <li>Click <strong>+ Add Rule</strong> to create an extraction rule</li>
+    <li>Choose a <strong>source</strong>: Response Body (JSON path), Response Header, or Status Code</li>
+    <li>Set the <strong>path</strong> (e.g. <code>data.access_token</code> for body, <code>X-Request-Id</code> for header)</li>
+    <li>Give it a <strong>variable name</strong> (e.g. <code>auth_token</code>)</li>
+  </ul>
+  <h3>Using Chain Variables</h3>
+  <ul>
+    <li>After sending a request, extracted values appear in the &#8220;Current Chain Values&#8221; section</li>
+    <li>Use <code>{{variable_name}}</code> in any subsequent request &#8212; chain variables are resolved alongside environment variables</li>
+    <li>Chain variables persist across requests in the same session</li>
+    <li><strong>Clear</strong> &#8212; Click &#8220;Clear Chain Variables&#8221; to reset all extracted values</li>
+  </ul>
+  <a class="back-to-top" href="#top">&#8593; Top</a>
+
+  <!-- 13. WebSocket Tester -->
+  <h2 id="websocket">13. WebSocket Tester <span class="tag tag-new">NEW</span></h2>
+  <p>Test WebSocket connections directly in Curlio. Simply enter a <code>ws://</code> or <code>wss://</code> URL and the interface switches to WebSocket mode.</p>
+  <h3>Connecting</h3>
+  <ul>
+    <li>Enter a <code>ws://</code> or <code>wss://</code> URL &#8212; the method selector changes to a green <strong>WS</strong>/<strong>WSS</strong> badge</li>
+    <li>Click <strong>Connect</strong> (replaces the Send button) to establish the connection</li>
+    <li>A status indicator (green = connected, yellow pulse = connecting, grey = disconnected) shows the connection state</li>
+    <li>Click <strong>Disconnect</strong> to close the connection</li>
+  </ul>
+  <h3>Sending &amp; Receiving Messages</h3>
+  <ul>
+    <li>Type a message in the composer area and press <span class="kbd">Enter</span> or click the send button</li>
+    <li>Use <span class="kbd">Shift+Enter</span> for multi-line messages</li>
+    <li><strong>Text / JSON toggle</strong> &#8212; Switch between raw text and auto-formatted JSON display</li>
+    <li>Messages are color-coded: <strong style="color:#0ea5e9">blue = sent</strong>, <strong style="color:#00d2a0">green = received</strong>, grey = system</li>
+    <li>Each message shows direction, timestamp, and size</li>
+    <li>Click a message to expand its full content</li>
+  </ul>
+  <h3>Filtering &amp; Management</h3>
+  <ul>
+    <li><strong>Filter</strong> &#8212; Show All, Sent only, or Received only messages</li>
+    <li><strong>Message counts</strong> &#8212; Sent (&#8593;) and received (&#8595;) counts shown in the header</li>
+    <li><strong>Clear</strong> &#8212; Remove all messages from the log</li>
+    <li><strong>Auto-scroll</strong> &#8212; Automatically scrolls to newest messages; scroll up to pause</li>
+  </ul>
+  <h3>Custom Headers</h3>
+  <p>Switch to the <strong>Headers</strong> tab to add custom headers that are sent during the WebSocket handshake (e.g. Authorization, custom tokens). Reconnect to apply changes.</p>
+  <a class="back-to-top" href="#top">&#8593; Top</a>
+
+  <!-- 14. Cookie Manager -->
+  <h2 id="cookies">14. Cookie Manager</h2>
+  <p>Cookies are automatically captured from HTTP responses and injected into subsequent requests. Open the Cookie Manager from the sidebar footer menu (&#8230;) &#8594; <strong>Cookie Manager</strong>.</p>
+  <h3>Automatic Cookie Handling</h3>
+  <ul>
+    <li><code>Set-Cookie</code> headers from responses are parsed and stored in the cookie jar</li>
+    <li>Matching cookies are automatically added to the <code>Cookie</code> header on outgoing requests</li>
+    <li>Domain matching follows RFC 6265 (leading dot convention for subdomains)</li>
+    <li>Cookies are persisted to the database and survive app restarts</li>
+    <li>Works in both individual requests and collection runner executions</li>
+    <li><strong>Real-Time Persistence</strong> <span class="tag tag-new">NEW</span> &#8212; Every cookie mutation (add, edit, delete, and <code>Set-Cookie</code> from HTTP responses) is immediately persisted to the database, ensuring no cookies are lost on unexpected shutdown</li>
+  </ul>
+  <h3>Viewing &amp; Searching</h3>
+  <ul>
+    <li>Cookies are grouped by domain with an expand/collapse toggle</li>
+    <li><strong>Filter</strong> &#8212; Search by name, value, or domain (<span class="kbd">&#8984;+F</span> to focus)</li>
+    <li><strong>Expand All / Collapse All</strong> &#8212; Toggle all domain groups at once</li>
+    <li>Each cookie displays: name, value, path, expiry (relative time), and badges for Secure, HttpOnly, and SameSite</li>
+    <li>Expired cookies are visually dimmed</li>
+  </ul>
+  <h3>Managing Cookies</h3>
+  <ul>
+    <li><strong>Add</strong> &#8212; Click <strong>+</strong> to add a cookie manually (name, value, domain, path, secure, httpOnly, expiry)</li>
+    <li><strong>Edit</strong> &#8212; Click the edit icon on any cookie to modify its value inline</li>
+    <li><strong>Copy</strong> &#8212; Click the copy icon to copy <code>name=value</code> to the clipboard</li>
+    <li><strong>Delete</strong> &#8212; Remove individual cookies with the trash icon</li>
+    <li><strong>Clear Domain</strong> &#8212; Trash icon on the domain header clears all cookies for that domain (with confirmation)</li>
+    <li><strong>Clear All</strong> &#8212; Remove all cookies from the jar (with confirmation)</li>
+    <li><strong>Refresh</strong> &#8212; Reload cookies from the store</li>
+  </ul>
+  <p style="font-size: 12px; color: var(--text-muted); margin-top: 8px;">See also: <a href="#devtools">DevTools Panel &#8594; Cookies Tab</a> for an integrated Chromium-style cookie viewer with sortable table and domain sidebar.</p>
+  <a class="back-to-top" href="#top">&#8593; Top</a>
+
+  <!-- 15. Code Generator -->
+  <h2 id="code-generator">15. Code Generator &amp; Copy As</h2>
+  <h3>Code Generator Dialog</h3>
+  <p>Generate code from the current request in 12 languages. Click the code icon (<strong>&lt;/&gt;</strong>) in the URL bar.</p>
+  <p>For GraphQL tabs, snippets and Copy as cURL use <strong>POST</strong> with a JSON payload built from the dedicated Query, Variables, and Operation Name fields, not the REST body editor. Null variables and <code>{{variable}}</code> placeholders are retained; an empty operation name is omitted. PHP, Ruby, and PowerShell body literals preserve GraphQL <code>$variable</code> names without string interpolation.</p>
+  <table>
+    <tr><th>Language</th><th>Library / Framework</th></tr>
+    <tr><td>cURL</td><td>Shell</td></tr>
+    <tr><td>JavaScript</td><td>Fetch API</td></tr>
+    <tr><td>JavaScript</td><td>Axios</td></tr>
+    <tr><td>Python</td><td>requests</td></tr>
+    <tr><td>Go</td><td>net/http</td></tr>
+    <tr><td>PHP</td><td>cURL</td></tr>
+    <tr><td>Ruby</td><td>net/http</td></tr>
+    <tr><td>C#</td><td>HttpClient</td></tr>
+    <tr><td>Java</td><td>HttpURLConnection</td></tr>
+    <tr><td>Swift</td><td>URLSession</td></tr>
+    <tr><td>Rust</td><td>reqwest</td></tr>
+    <tr><td>PowerShell</td><td>Invoke-RestMethod</td></tr>
+  </table>
+  <ul>
+    <li>Syntax-highlighted preview with copy-to-clipboard</li>
+    <li>Arrow keys to cycle between languages; <span class="kbd">Esc</span> to close</li>
+    <li>Remembers your last selected language</li>
+  </ul>
+  <h3>Copy As&#8230; Context Menu <span class="tag tag-new">NEW</span></h3>
+  <p>Right-click any request in the sidebar or any history item to access:</p>
+  <ul>
+    <li><strong>Copy as cURL</strong> &#8212; Direct one-click cURL copy</li>
+    <li><strong>Copy as&#8230;</strong> &#8212; Hover to expand a submenu with all 12 code generation formats</li>
+  </ul>
+  <a class="back-to-top" href="#top">&#8593; Top</a>
+
+  <!-- 16. Collection Settings -->
+  <h2 id="collection-settings">16. Collection Settings &amp; Examples</h2>
+  <h3>Collection Settings</h3>
+  <p>Right-click a collection &#8594; <strong>Settings</strong> to open collection-level settings.</p>
+  <ul>
+    <li><strong>Name</strong> &#8212; Edit the collection name and click Save</li>
+    <li><strong>Description</strong> &#8212; Add a free-text description and click Save</li>
+    <li><strong>Statistics</strong> &#8212; View total request and folder counts</li>
+    <li><strong>Collection Variables</strong> <span class="tag tag-new">NEW</span> &#8212; Define variables scoped to a collection or folder, with separate initial and current values. Empty current values fall back to initial values; Postman exports include initial values, not local current overrides. Search by name, value, or description, enable or disable rows, and use bulk edit for current values. Return to Table before saving bulk edits</li>
+    <li><strong>Effective Values &amp; Usage</strong> &#8212; Inspect the effective value and source, duplicate enabled keys, and overrides by the active environment or runtime variables. Expand a usage count to see matching requests and fields in the current collection or folder subtree. Inherited values are listed separately</li>
+    <li><strong>Saving &amp; Secrets</strong> &#8212; Collection settings use Save and Discard. <code>cl.collectionVariables.set()</code> writes a runtime chain variable rather than saving a collection change. Collection secret values do not yet have OS-backed storage; marked secret rows are masked and omitted from Postman exports, but masking does not encrypt stored values</li>
+    <li><strong>Collection Authentication</strong> <span class="tag tag-new">NEW</span> &#8212; Set default authentication (Bearer, Basic, API Key, or OAuth 2.0) for the entire collection. Requests using &#8220;Inherit from Collection&#8221; auth type will use this authentication. The &#8220;Inherit&#8221; option is hidden in collection-level settings since collections cannot inherit from themselves</li>
+  </ul>
+  <h3>Request Examples</h3>
+  <p>Save multiple response examples per request to document expected responses or different scenarios.</p>
+  <ul>
+    <li>Click <strong>Save Example</strong> in the response pane to capture the current response</li>
+    <li>Each saved request shows an expandable examples list in the sidebar</li>
+    <li>Click an example to load that response; delete with the trash icon</li>
+    <li>Status codes are color-coded: green (2xx), orange (3xx/4xx), red (5xx)</li>
+  </ul>
+  <a class="back-to-top" href="#top">&#8593; Top</a>
+
+  <!-- 17. Scripts & Testing -->
+  <h2 id="scripts">17. Scripts &amp; Testing <span class="tag tag-new">NEW</span></h2>
+  <p>Write JavaScript code that runs before a request is sent (pre-request) or after a response is received (post-response). Scripts use a sandboxed <code>cl</code> context object for safe access to request/response data, environment variables, and assertions.</p>
+
+  <h3>Pre-request &amp; Post-response Tabs</h3>
+  <ul>
+    <li>Use the dedicated <strong>Pre-request</strong> and <strong>Post-response</strong> tabs in the request editor. Both are available for REST and GraphQL requests</li>
+    <li>The script editor uses <strong>CodeMirror 6</strong> with JavaScript syntax highlighting, line numbers, bracket matching, code folding, and search</li>
+    <li>Placeholder text shows categorized code examples when the editor is empty</li>
+    <li>A dot indicator (&#8226;) appears on each script tab when it contains code</li>
+    <li>Use <strong>Split view</strong> to edit both scripts side by side</li>
+  </ul>
+
+  <h3>Script Toolbar</h3>
+  <p>The toolbar above the script editor provides four tools:</p>
+  <ul>
+    <li><strong>Insert Snippet (<code>&lt;&gt;</code>)</strong> &#8212; Opens a searchable popover with categorized code snippets (Variables, Request, Response, Testing, Logging, Crypto &amp; Utilities). In pre-request context, Response and Testing snippets are hidden. Click any snippet to insert it at the cursor</li>
+    <li><strong>Packages (<code>&#x2B21;</code>)</strong> &#8212; Shows available sandbox packages (CryptoJS, uuid) and built-in globals (JSON, Math, Date, RegExp, atob/btoa). Click an npm package to insert usage code. A badge shows the count of included npm packages</li>
+    <li><strong>Copy</strong> &#8212; Copies the current script code to the clipboard with a checkmark confirmation</li>
+    <li><strong>Prettify (<code>{}</code>)</strong> &#8212; Re-indents the script code with brace-aware formatting</li>
+  </ul>
+
+  <h3>The <code>cl</code> Context Object</h3>
+  <p>Scripts interact with Curlio through the <code>cl</code> object:</p>
+  <table>
+    <tr><th>Property / Method</th><th>Description</th></tr>
+    <tr><td><code>cl.request.method</code></td><td>HTTP method (mutable in pre-request)</td></tr>
+    <tr><td><code>cl.request.url</code></td><td>Request URL (mutable in pre-request)</td></tr>
+    <tr><td><code>cl.request.headers</code></td><td>Headers object (mutable in pre-request)</td></tr>
+    <tr><td><code>cl.request.body</code></td><td>Request body — supports <code>.raw</code> accessor and string assignment (mutable in pre-request)</td></tr>
+    <tr><td><code>cl.request.body.raw</code></td><td>Raw body string (read/write, Postman-compatible)</td></tr>
+    <tr><td><code>cl.request.query</code></td><td>Query parameters object (mutable in pre-request)</td></tr>
+    <tr><td><code>cl.response.status</code></td><td>HTTP status code (post-response only)</td></tr>
+    <tr><td><code>cl.response.statusText</code></td><td>Status text (post-response only)</td></tr>
+    <tr><td><code>cl.response.headers</code></td><td>Response headers object (post-response only)</td></tr>
+    <tr><td><code>cl.response.body</code></td><td>Raw response body string (post-response only)</td></tr>
+    <tr><td><code>cl.response.json</code></td><td>Auto-parsed JSON body (post-response only)</td></tr>
+    <tr><td><code>cl.response.duration</code></td><td>Response time in ms (post-response only)</td></tr>
+    <tr><td><code>cl.env.get(key)</code></td><td>Read an environment variable</td></tr>
+    <tr><td><code>cl.env.set(key, value)</code></td><td>Set an environment variable at runtime</td></tr>
+    <tr><td><code>cl.variables.get(key)</code></td><td>Read a chain variable</td></tr>
+    <tr><td><code>cl.variables.set(key, value)</code></td><td>Set a chain variable</td></tr>
+    <tr><td><code>cl.collectionVariables.get(key)</code></td><td>Read a collection-level variable</td></tr>
+    <tr><td><code>cl.collectionVariables.set(key, value)</code></td><td>Set a collection variable (writes to chain vars at runtime)</td></tr>
+    <tr><td><code>cl.collectionVariables.toObject()</code></td><td>Get all collection variables as an object</td></tr>
+    <tr><td><code>cl.globals.get(key)</code></td><td>Read a global variable (persists across all requests in session)</td></tr>
+    <tr><td><code>cl.globals.set(key, value)</code></td><td>Set a global variable</td></tr>
+    <tr><td><code>cl.log(...args)</code></td><td>Log to Console tab (info level)</td></tr>
+    <tr><td><code>cl.warn(...args)</code></td><td>Log to Console tab (warning level)</td></tr>
+    <tr><td><code>cl.error(...args)</code></td><td>Log to Console tab (error level)</td></tr>
+    <tr><td><code>cl.test(name, fn)</code></td><td>Run a named assertion (post-response only)</td></tr>
+    <tr><td><code>cl.expect(value)</code></td><td>Assertion builder (see below)</td></tr>
+    <tr><td><code>cl.sendRequest(config)</code></td><td>Send an HTTP request from script (async/await)</td></tr>
+    <tr><td><code>cl.sleep(ms)</code></td><td>Pause execution for ms (max 5000ms)</td></tr>
+    <tr><td><code>cl.retry(n, delay, fn)</code></td><td>Retry a function up to n times with delay between</td></tr>
+    <tr><td><code>cl.require()</code></td><td>Load shared script library (from Library tab)</td></tr>
+    <tr><td><code>cl.setNextRequest(name)</code></td><td>Jump to a specific request in collection runner (null to stop)</td></tr>
+    <tr><td><code>cl.mock(response)</code></td><td>Mock HTTP response, skip actual call (pre-request only)</td></tr>
+    <tr><td><code>cl.describe(name, fn)</code></td><td>Group tests under a labeled suite</td></tr>
+    <tr><td><code>cl.visualize(template, data)</code></td><td>Render custom HTML visualization of response</td></tr>
+    <tr><td><code>cl.iterationData</code></td><td>Current data file row in collection runner (read-only)</td></tr>
+    <tr><td><code>cl.validateSchema(data, schema)</code></td><td>Validate data against JSON Schema</td></tr>
+  </table>
+
+  <h3>Assertions</h3>
+  <p>Use <code>cl.test()</code> and <code>cl.expect()</code> in post-response scripts to validate API responses:</p>
+  <pre><code>cl.test("Status is 200", () =&gt; {
+  cl.expect(cl.response.status).toBe(200);
+});
+
+cl.test("Has user data", () =&gt; {
+  cl.expect(cl.response.json).toHaveProperty("name");
+  cl.expect(cl.response.json.active).toBeTruthy();
+});</code></pre>
+  <p>Available assertion methods:</p>
+  <table>
+    <tr><th>Method</th><th>Description</th></tr>
+    <tr><td><code>.toBe(expected)</code></td><td>Strict equality (<code>===</code>)</td></tr>
+    <tr><td><code>.toEqual(expected)</code></td><td>Deep equality (JSON comparison)</td></tr>
+    <tr><td><code>.toContain(item)</code></td><td>String includes or array contains</td></tr>
+    <tr><td><code>.toBeTruthy()</code></td><td>Value is truthy</td></tr>
+    <tr><td><code>.toBeFalsy()</code></td><td>Value is falsy</td></tr>
+    <tr><td><code>.toBeGreaterThan(n)</code></td><td>Value &gt; n</td></tr>
+    <tr><td><code>.toBeLessThan(n)</code></td><td>Value &lt; n</td></tr>
+    <tr><td><code>.toHaveProperty(key)</code></td><td>Object has the given key</td></tr>
+    <tr><td><code>.toHaveLength(n)</code></td><td>Array or string has length n</td></tr>
+    <tr><td><code>.toMatch(regex)</code></td><td>Value matches a regular expression</td></tr>
+    <tr><td><code>.toBeNull()</code></td><td>Value is <code>null</code></td></tr>
+    <tr><td><code>.toBeUndefined()</code></td><td>Value is <code>undefined</code></td></tr>
+    <tr><td><code>.toBeType(type)</code></td><td>Value is of a given type (e.g., <code>"string"</code>, <code>"number"</code>)</td></tr>
+    <tr><td><code>.toMatchObject(subset)</code></td><td>Object contains all key-value pairs from subset (partial match)</td></tr>
+    <tr><td><code>.toMatchSchema(schema)</code></td><td>Value validates against a JSON Schema</td></tr>
+    <tr><td><code>.not.toBe()</code></td><td>Negate any assertion &#8212; <code>.not</code> inverts the result</td></tr>
+  </table>
+
+  <h3>Sandbox Packages</h3>
+  <p>Two npm packages are bundled and available in scripts without any import:</p>
+  <ul>
+    <li><strong>uuid</strong> (v11.1.0) &#8212; <code>uuid.v4()</code> for random UUIDs, <code>uuid.v5(name, namespace)</code> for deterministic UUIDs</li>
+    <li><strong>CryptoJS</strong> (v4.2.0) &#8212; <code>CryptoJS.SHA256()</code>, <code>CryptoJS.HmacSHA256()</code>, <code>CryptoJS.AES.encrypt()</code>, <code>CryptoJS.MD5()</code>, and more</li>
+  </ul>
+  <p>Built-in globals: <code>JSON</code>, <code>Math</code>, <code>Date</code>, <code>Array</code>, <code>Object</code>, <code>String</code>, <code>Number</code>, <code>Boolean</code>, <code>RegExp</code>, <code>Map</code>, <code>Set</code>, <code>atob</code>, <code>btoa</code>, <code>parseInt</code>, <code>parseFloat</code>, <code>encodeURIComponent</code>, <code>decodeURIComponent</code>.</p>
+  <p>Blocked globals: <code>window</code>, <code>document</code>, <code>fetch</code>, <code>eval</code>, <code>Function</code>, <code>require</code>, <code>process</code>, <code>XMLHttpRequest</code>, <code>setTimeout</code>, <code>setInterval</code>, <code>Promise</code>.</p>
+
+  <h3>Autocompletions</h3>
+  <ul>
+    <li>Type <code>cl.</code> to see all 17 <code>cl.*</code> autocompletions with descriptions</li>
+    <li>Type <code>uuid.</code> or <code>CryptoJS.</code> to see package-specific autocompletions</li>
+  </ul>
+
+  <h3>Script Usage Guide</h3>
+  <p>Detailed examples of common scripting patterns in Curlio:</p>
+
+  <h4 style="font-size:13px; color:var(--h3); margin:14px 0 6px;">Modifying Request Headers</h4>
+  <p>Headers are a plain object. Set, read, or delete keys directly:</p>
+  <pre><code>// Set or overwrite a header
+cl.request.headers["Authorization"] = "Bearer " + cl.env.get("token");
+
+// Add multiple headers
+cl.request.headers["X-Device"] = "mobile";
+cl.request.headers["X-Request-Id"] = uuid.v4();
+
+// Remove a header
+delete cl.request.headers["Content-Type"];
+
+// Read a header value
+const accept = cl.request.headers["Accept"];
+cl.log("Accept:", accept);</code></pre>
+
+  <h4 style="font-size:13px; color:var(--h3); margin:14px 0 6px;">Modifying Request Body</h4>
+  <p>The body supports both direct assignment and <code>.raw</code> accessor (Postman-compatible):</p>
+  <pre><code>// Set body directly
+cl.request.body = JSON.stringify({ name: "Ravi", role: "admin" });
+
+// Read body via .raw (Postman-compatible)
+const payload = cl.request.body.raw;
+cl.log("Payload:", payload);
+
+// Modify body via .raw
+cl.request.body.raw = JSON.stringify({ updated: true });
+
+// Build dynamic body
+const body = {
+  name: "Ravi",
+  email: `ravi${Date.now()}@mail.com`
+};
+cl.request.body = JSON.stringify(body);</code></pre>
+
+  <h4 style="font-size:13px; color:var(--h3); margin:14px 0 6px;">Setting Variables</h4>
+  <p>Curlio has multiple variable scopes. Choose the right one for your use case:</p>
+  <pre><code>// Environment variable — runtime override (does not modify saved environment)
+cl.env.set("user_id", "12345");
+
+// Chain variable — persists across requests in a session
+// Use this to pass data between requests in a collection run
+cl.variables.set("request_body", JSON.stringify(body));
+
+// Global variable — persists across ALL requests in the session
+cl.globals.set("session_token", token);
+
+// Generate a random value and store it
+const randomId = Math.floor(Math.random() * 10000);
+cl.variables.set("user_id", randomId);</code></pre>
+  <p><strong>Note:</strong> Variable substitution (<code>{{varName}}</code>) happens <em>before</em> pre-request scripts run. To modify the <em>current</em> request, use <code>cl.request.*</code> directly. Use <code>cl.variables.set()</code> to make values available for <em>subsequent</em> requests.</p>
+
+  <h4 style="font-size:13px; color:var(--h3); margin:14px 0 6px;">Sending HTTP Requests from Scripts</h4>
+  <p>Use <code>cl.sendRequest()</code> with async/await to make additional HTTP calls:</p>
+  <pre><code>// Fetch a token before the main request
+const res = await cl.sendRequest({
+  url: "https://api.example.com/token",
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({
+    username: "admin",
+    password: "123456"
+  })
+});
+
+if (res.status === 200) {
+  cl.env.set("token", res.json.token);
+  cl.request.headers["Authorization"] = "Bearer " + res.json.token;
+}</code></pre>
+  <p><strong>Comparison with Postman:</strong></p>
+  <table>
+    <tr><th>Postman</th><th>Curlio</th></tr>
+    <tr><td><code>pm.sendRequest({...}, callback)</code></td><td><code>await cl.sendRequest({...})</code></td></tr>
+    <tr><td><code>header: { key: val }</code></td><td><code>headers: { key: val }</code></td></tr>
+    <tr><td><code>body: { mode: 'raw', raw: '...' }</code></td><td><code>body: "..."</code> (plain string)</td></tr>
+    <tr><td><code>res.json()</code> (method call)</td><td><code>res.json</code> (property)</td></tr>
+    <tr><td><code>pm.environment.set(key, val)</code></td><td><code>cl.env.set(key, val)</code></td></tr>
+    <tr><td><code>pm.request.headers.add({key, value})</code></td><td><code>cl.request.headers[key] = value</code></td></tr>
+  </table>
+
+  <h4 style="font-size:13px; color:var(--h3); margin:14px 0 6px;">HMAC Signing</h4>
+  <pre><code>const secret = cl.env.get("api_secret");
+const payload = cl.request.body.raw;
+const signature = CryptoJS.HmacSHA256(payload, secret).toString();
+cl.request.headers["X-Signature"] = signature;</code></pre>
+
+  <h4 style="font-size:13px; color:var(--h3); margin:14px 0 6px;">Shared Script Library</h4>
+  <p>Define reusable helper functions in Collection Settings &rarr; Scripts &rarr; <strong>Library</strong> tab. Access them via <code>cl.require()</code>:</p>
+  <p>The collection script workspace has a section navigator for <strong>Pre-request</strong>, <strong>Post-response</strong>, and <strong>Library</strong>, with populated-script indicators. Snippets, packages, copy, and prettify tools appear above the editor alongside API guidance. Narrow panes switch to horizontal navigation. Use <strong>Save</strong> to apply edits or <strong>Discard</strong> to restore saved scripts and variables; execution behavior and variable precedence are unchanged.</p>
+  <pre><code>// In the Library tab, define:
+exports.generateAuth = function() {
+  const ts = Date.now().toString();
+  const sig = CryptoJS.HmacSHA256(ts, cl.env.get("secret")).toString();
+  return { ts, sig };
+};
+
+// In any pre/post script, use:
+const lib = cl.require();
+const { ts, sig } = lib.generateAuth();
+cl.request.headers["X-Timestamp"] = ts;
+cl.request.headers["X-Signature"] = sig;</code></pre>
+
+  <h4 style="font-size:13px; color:var(--h3); margin:14px 0 6px;">Flow Control (Collection Runner)</h4>
+  <pre><code>// Jump to a specific request by name
+cl.setNextRequest("Get User Details");
+
+// Stop collection execution after this request
+cl.setNextRequest(null);</code></pre>
+
+  <h4 style="font-size:13px; color:var(--h3); margin:14px 0 6px;">Mocking Responses</h4>
+  <p>In pre-request scripts, skip the actual network call and return a mock:</p>
+  <pre><code>cl.mock({
+  status: 200,
+  statusText: "OK",
+  headers: { "content-type": "application/json" },
+  body: { users: [{ id: 1, name: "Mock User" }] }
+});</code></pre>
+
+  <h4 style="font-size:13px; color:var(--h3); margin:14px 0 6px;">Test Suites with <code>describe()</code></h4>
+  <p>Group related tests under labeled blocks:</p>
+  <pre><code>cl.describe("User API", () =&gt; {
+  cl.test("returns 200", () =&gt; {
+    cl.expect(cl.response.status).toBe(200);
+  });
+  cl.test("has users array", () =&gt; {
+    cl.expect(cl.response.json.users).toHaveLength(3);
+  });
+});
+
+cl.describe("Response Headers", () =&gt; {
+  cl.test("has content-type", () =&gt; {
+    cl.expect(cl.response.headers["content-type"]).toContain("json");
+  });
+});</code></pre>
+
+  <h4 style="font-size:13px; color:var(--h3); margin:14px 0 6px;">Iteration Data Access</h4>
+  <p>In collection runner with a data file (CSV/JSON), access the current row:</p>
+  <pre><code>const row = cl.iterationData;
+cl.request.headers["X-User"] = row.username;
+cl.log("Testing user:", row.username, row.email);</code></pre>
+
+  <h4 style="font-size:13px; color:var(--h3); margin:14px 0 6px;">Visualization</h4>
+  <p>Generate custom HTML views from response data:</p>
+  <pre><code>cl.visualize(`
+  &lt;h3&gt;Users&lt;/h3&gt;
+  &lt;table&gt;
+    &lt;tr&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Email&lt;/th&gt;&lt;/tr&gt;
+    {{#each users}}
+    &lt;tr&gt;&lt;td&gt;{{name}}&lt;/td&gt;&lt;td&gt;{{email}}&lt;/td&gt;&lt;/tr&gt;
+    {{/each}}
+  &lt;/table&gt;
+`, cl.response.json);</code></pre>
+
+  <h3>Tests Tab (Response Panel)</h3>
+  <p>Test results from <code>cl.test()</code> assertions appear in a dedicated <strong>Tests</strong> tab in the response panel.</p>
+  <ul>
+    <li><strong>Summary Badge</strong> &#8212; The tab shows a pass/total count badge (e.g., &#8220;3/4&#8221;) colored green when all pass or red when any fail</li>
+    <li><strong>Results List</strong> &#8212; Each test shows &#10003; (pass) or &#10007; (fail) with the test name. Failed tests show the error message</li>
+    <li><strong>Generate Tests</strong> &#8212; When no tests exist, click the <strong>Generate Tests</strong> button to auto-create assertions based on the current response (status code, response time, JSON structure, field values). The generated code is inserted into the post-response script editor</li>
+  </ul>
+
+  <h3>Console Tab (Response Panel)</h3>
+  <p>Script output from <code>cl.log()</code>, <code>cl.warn()</code>, and <code>cl.error()</code> appears in the <strong>Console</strong> tab of the response panel, scoped to the current request. For a persistent, session-wide log viewer with filters and search, see <a href="#devtools">DevTools Panel &#8594; Console Tab</a>.</p>
+
+  <h3>Scripts &amp; DevTools Integration <span class="tag tag-new">NEW</span></h3>
+  <p>Script execution feeds directly into the DevTools panel:</p>
+  <ul>
+    <li><strong>Console Tab</strong> &#8212; All <code>cl.log()</code>, <code>cl.warn()</code>, and <code>cl.error()</code> output is logged to the DevTools Console with level-based filtering, search, and structured JSON rendering. Includes a <a href="#devtools">REPL</a> for interactive evaluation</li>
+    <li><strong>Tests Tab</strong> &#8212; Results from <code>cl.test()</code> and <code>cl.describe()</code> are aggregated across all requests in the session, grouped by request URL, with pass/fail counts and error messages</li>
+    <li><strong>Variables Tab</strong> &#8212; Variables set via <code>cl.env.set()</code>, <code>cl.variables.set()</code>, and <code>cl.globals.set()</code> appear in real-time in the Variables inspector, organized by scope with inline editing support</li>
+    <li><strong>Network Tab</strong> &#8212; Every request (including those made via <code>cl.sendRequest()</code>) is logged with waterfall timing, and can be replayed, compared, or exported as HAR</li>
+    <li><strong>Performance Tab</strong> &#8212; Response times from all requests are tracked with percentile analysis (P50/P95/P99) and a visual bar chart</li>
+  </ul>
+  <a class="back-to-top" href="#top">&#8593; Top</a>
+
+  <!-- 18. Settings -->
+  <h2 id="settings">18. Settings</h2>
+  <p>Open settings from the sidebar footer menu (&#8230;) &#8594; <strong>Settings</strong>, or press <span class="kbd">&#8984;+,</span>.</p>
+  <p>Use the settings navigation on the left to switch between Network, Request Defaults, Response, History, Editor, and AI. On narrow windows, these sections move into a horizontally scrollable navigation row.</p>
+  <table>
+    <tr><th>Setting</th><th>Description</th></tr>
+    <tr><td>HTTP Protocol</td><td>HTTP/1.1 (compatible), HTTP/2 (faster, HTTPS only), or Auto (try H2, fall back)</td></tr>
+    <tr><td>Request Timeout</td><td>How long to wait before aborting. Default: 60s. Range: 1&#8211;3600s.</td></tr>
+    <tr><td>Follow Redirects</td><td>Automatically follow 3xx redirects. Set max redirects to prevent loops.</td></tr>
+    <tr><td>SSL Verification</td><td>OFF accepts all certs (dev). ON rejects invalid certs (production).</td></tr>
+    <tr><td>Max Response Size</td><td>Limit response data in memory. Unlimited (&#8734;) by default.</td></tr>
+    <tr><td>Proxy</td><td>HTTP or SOCKS5 proxy with optional authentication (host, port, username, password)</td></tr>
+    <tr><td>Default Headers</td><td>Headers automatically added to every outgoing request</td></tr>
+    <tr><td>Theme</td><td>Dark or Light theme (also toggleable from the sidebar)</td></tr>
+    <tr><th colspan="2" style="padding-top:12px">Editor</th></tr>
+    <tr><td>Tab Size</td><td>Indentation width: 2, 4, or 8 spaces. Applies to both request body and response viewers</td></tr>
+    <tr><td>Vim Mode</td><td>Enable Vim-style modal editing in the request body editor</td></tr>
+  </table>
+
+  <h3>Vim Keybindings Reference</h3>
+  <p>When Vim Mode is enabled, the request body editor supports standard Vim navigation and editing commands. File-level commands like <code>:wq</code>, <code>:q!</code>, and <code>:x</code> are <strong>not supported</strong> since changes are applied live.</p>
+  <table>
+    <tr><th>Category</th><th>Commands</th></tr>
+    <tr><td>Modes</td><td><code>i</code> insert, <code>a</code> append, <code>o</code> / <code>O</code> open line below/above, <code>v</code> visual, <code>V</code> visual line, <code>Esc</code> normal</td></tr>
+    <tr><td>Navigation</td><td><code>h j k l</code> arrows, <code>w b e</code> word, <code>0</code> / <code>$</code> line start/end, <code>gg</code> / <code>G</code> file start/end, <code>%</code> matching bracket, <code>{ }</code> paragraph</td></tr>
+    <tr><td>Editing</td><td><code>d</code> delete, <code>c</code> change, <code>y</code> yank, <code>p</code> / <code>P</code> paste after/before, <code>x</code> delete char, <code>r</code> replace char, <code>.</code> repeat</td></tr>
+    <tr><td>Undo / Redo</td><td><code>u</code> undo, <code>Ctrl+R</code> redo</td></tr>
+    <tr><td>Search</td><td><code>/pattern</code> search forward, <code>?pattern</code> search backward, <code>n</code> / <code>N</code> next/prev match, <code>*</code> / <code>#</code> word under cursor</td></tr>
+    <tr><td>Ex Commands</td><td><code>:s/old/new/g</code> substitute in line, <code>:%s/old/new/g</code> substitute all, <code>:noh</code> clear search highlight</td></tr>
+    <tr><td>Text Objects</td><td><code>iw</code> inner word, <code>aw</code> a word, <code>i"</code> / <code>a"</code> inside/around quotes, <code>i{</code> / <code>a{</code> inside/around braces</td></tr>
+  </table>
+
+  <a class="back-to-top" href="#top">&#8593; Top</a>
+
+  <!-- 19. Keyboard Shortcuts -->
+  <h2 id="shortcuts">19. Keyboard Shortcuts</h2>
+  <table>
+    <tr><th>Shortcut</th><th>Action</th></tr>
+    <tr><td><span class="kbd">&#8984;+Enter</span></td><td>Send request</td></tr>
+    <tr><td><span class="kbd">Enter</span></td><td>Send request (in URL bar)</td></tr>
+    <tr><td><span class="kbd">&#8984;+S</span></td><td>Save request</td></tr>
+    <tr><td><span class="kbd">&#8984;+T</span></td><td>New tab</td></tr>
+    <tr><td><span class="kbd">&#8984;+W</span></td><td>Close tab</td></tr>
+    <tr><td><span class="kbd">&#8984;+N</span></td><td>New request</td></tr>
+    <tr><td><span class="kbd">&#8984;+1&#8211;9</span></td><td>Switch to tab 1&#8211;9</td></tr>
+    <tr><td><span class="kbd">&#8984;+L</span></td><td>Focus URL bar</td></tr>
+    <tr><td><span class="kbd">Cmd/Ctrl+K</span></td><td>Command palette &#8212; requests, environments, tools, and tabs; type &gt; for commands only</td></tr>
+    <tr><td><span class="kbd">Cmd/Ctrl+Shift+T</span></td><td>Reopen the last closed request draft during this session</td></tr>
+    <tr><td><span class="kbd">&#8984;+F</span></td><td>Search in response / Cookie Manager</td></tr>
+    <tr><td><span class="kbd">&#8984;+,</span></td><td>Open settings</td></tr>
+    <tr><td><span class="kbd">&#8984;+V</span></td><td>Paste (auto-detects cURL)</td></tr>
+    <tr><td><span class="kbd">&#8984;+C</span></td><td>Copy</td></tr>
+    <tr><td><span class="kbd">&#8984;+X</span></td><td>Cut</td></tr>
+    <tr><td><span class="kbd">&#8984;+A</span></td><td>Select All</td></tr>
+    <tr><td><span class="kbd">&#8984;+Z</span></td><td>Undo</td></tr>
+    <tr><td><span class="kbd">&#8984;+&#8679;+Z</span></td><td>Redo</td></tr>
+    <tr><td><span class="kbd">Tab</span></td><td>Insert indent (in body editor)</td></tr>
+    <tr><td><span class="kbd">Alt</span>+drag</td><td>Rectangular / column selection (in code editors)</td></tr>
+    <tr><td><span class="kbd">Esc</span></td><td>Close dialogs &amp; menus</td></tr>
+    <tr><td>Double-click</td><td>Rename request in collection</td></tr>
+    <tr><td>Right-click</td><td>Context menu in URL bar / sidebar</td></tr>
+  </table>
+  <a class="back-to-top" href="#top">&#8593; Top</a>
+
+  <!-- 20. DevTools Panel -->
+  <h2 id="devtools">20. DevTools Panel <span class="tag tag-new">NEW</span></h2>
+  <p>A persistent bottom panel inspired by Chrome DevTools with seven tabs: Console, Network, Tests, Variables, Performance, WebSocket, and Cookies. Open it from the status bar footer buttons or toggle with the close (&times;) button. The panel is resizable by dragging its top edge.</p>
+
+  <h3>Console Tab</h3>
+  <p>Displays all script output from <code>cl.log()</code>, <code>cl.warn()</code>, and <code>cl.error()</code> calls in pre-request and post-response scripts, persisted across requests within the session.</p>
+  <ul>
+    <li><strong>Log Levels</strong> &#8212; Color-coded entries: <strong>&rsaquo;</strong> log, <strong>&#8505;</strong> info, <strong>&#9650;</strong> warning, <strong>&#10005;</strong> error</li>
+    <li><strong>Level Filter</strong> &#8212; Dropdown to show only specific log levels (All, Log, Info, Warning, Error)</li>
+    <li><strong>Source Filter</strong> &#8212; Filter by User (log/warn/error) or System (info) messages</li>
+    <li><strong>Search</strong> &#8212; Filter log messages by text with debounced input (150ms)</li>
+    <li><strong>Structured Data</strong> &#8212; JSON objects and arrays in log messages render as collapsible trees with disclosure triangles, auto-expanded at depth 0</li>
+    <li><strong>Auto-Scroll</strong> &#8212; Automatically scrolls to the latest entry when new logs arrive</li>
+    <li><strong>Timestamps</strong> &#8212; Each entry shows an HH:MM:SS timestamp</li>
+    <li><strong>Entry Count Badge</strong> &#8212; The Console tab shows a badge with the total number of log entries</li>
+    <li><strong>Clear</strong> &#8212; Click the &times; button in the toolbar to clear all console output</li>
+    <li><strong>Persistent Store</strong> &#8212; Logs accumulate across requests within the same session (up to 500 entries)</li>
+  </ul>
+
+  <h4 style="font-size:13px; color:var(--h3); margin:14px 0 6px;">Console REPL <span class="tag tag-new">NEW</span></h4>
+  <p>An interactive JavaScript REPL at the bottom of the Console tab for quick evaluation:</p>
+  <ul>
+    <li><strong>Expression Evaluation</strong> &#8212; Type any JavaScript expression and press Enter to evaluate. Results are logged to the console with syntax-highlighted output</li>
+    <li><strong>Command History</strong> &#8212; Press <strong>&#8593;</strong> (Up Arrow) and <strong>&#8595;</strong> (Down Arrow) to navigate previously entered expressions</li>
+    <li><strong>Sandboxed Execution</strong> &#8212; Runs in a restricted scope with access to safe builtins only (<code>JSON</code>, <code>Math</code>, <code>Date</code>, <code>Array</code>, <code>Object</code>, <code>String</code>, <code>Number</code>, <code>Boolean</code>, <code>Map</code>, <code>Set</code>, <code>RegExp</code>). No access to <code>window</code>, <code>document</code>, <code>fetch</code>, or Node.js APIs</li>
+    <li><strong>Error Handling</strong> &#8212; Syntax errors and runtime exceptions are shown as red error entries</li>
+    <li><strong>Object Inspection</strong> &#8212; Return values that are objects render as collapsible JSON trees</li>
+  </ul>
+  <pre><code>&gt; Math.round(3.14159 * 100) / 100
+3.14
+
+&gt; Array.from({length: 5}, (_, i) =&gt; i * 2)
+[0, 2, 4, 6, 8]
+
+&gt; JSON.parse('{"status": "ok"}')
+{ status: "ok" }</code></pre>
+
+  <h3>Network Tab</h3>
+  <p>Chrome DevTools&#8211;style network request list showing all HTTP requests made during the session.</p>
+  <ul>
+    <li><strong>Request List</strong> &#8212; Table columns: Name (method + path), Status (color-coded), Type (content type), Size, and Waterfall (timeline bar)</li>
+    <li><strong>Color-Coded Status</strong> &#8212; Green (2xx), blue (3xx), orange (4xx), red (5xx), &#8220;ERR&#8221; for network errors</li>
+    <li><strong>Method Badges</strong> &#8212; Color-coded method dots (GET, POST, PUT, PATCH, DELETE, etc.)</li>
+    <li><strong>Search</strong> &#8212; Filter by URL, method, or status code with debounced input</li>
+    <li><strong>Entry Count Badge</strong> &#8212; The Network tab shows a badge with the total number of requests</li>
+  </ul>
+
+  <h4 style="font-size:13px; color:var(--h3); margin:14px 0 6px;">Network Waterfall / Timeline <span class="tag tag-new">NEW</span></h4>
+  <p>Each request row displays a color-coded waterfall bar showing relative response time:</p>
+  <ul>
+    <li><strong>Green</strong> (&lt; 200ms) &#8212; Fast responses</li>
+    <li><strong>Blue</strong> (200&#8211;500ms) &#8212; Normal responses</li>
+    <li><strong>Orange</strong> (500&#8211;1000ms) &#8212; Slow responses</li>
+    <li><strong>Red</strong> (&gt; 1000ms) &#8212; Very slow responses</li>
+    <li>Bar width is proportional to the request duration relative to the slowest request in the session</li>
+  </ul>
+
+  <h4 style="font-size:13px; color:var(--h3); margin:14px 0 6px;">Network Detail Side Panel</h4>
+  <p>Click any request to open a side panel with four sub-tabs:</p>
+  <ul>
+    <li><strong>Headers</strong> &#8212; General info (URL, method, status, duration, response size), collapsible response headers, request headers, and request payload with JSON tree rendering</li>
+    <li><strong>Timing</strong> <span class="tag tag-new">NEW</span> &#8212; Detailed request timing breakdown with colored bars: DNS Lookup, TCP Connect, TLS Handshake, Time to First Byte (TTFB), and Content Download. Falls back to a simple total duration display when detailed timing is unavailable</li>
+    <li><strong>Preview</strong> &#8212; JSON responses rendered as collapsible tree; other bodies shown as raw text (truncated at 10,000 chars)</li>
+    <li><strong>Response</strong> &#8212; Raw response body text (truncated at 50,000 chars)</li>
+  </ul>
+
+  <h4 style="font-size:13px; color:var(--h3); margin:14px 0 6px;">Request Comparison / Diff <span class="tag tag-new">NEW</span></h4>
+  <p>Compare two requests side-by-side to identify differences:</p>
+  <ul>
+    <li>Click the <strong>&#8644; Diff</strong> button in the Network toolbar to enter compare mode</li>
+    <li>Select exactly two requests by clicking their rows (checked items show a &#10003; indicator)</li>
+    <li>Click <strong>Compare</strong> to open a side-by-side diff view showing differences in:
+      <ul>
+        <li>Request Headers</li>
+        <li>Request Body</li>
+        <li>Response Headers</li>
+        <li>Response Body</li>
+      </ul>
+    </li>
+    <li>If no differences are found, displays &#8220;Requests are identical&#8221;</li>
+  </ul>
+
+  <h4 style="font-size:13px; color:var(--h3); margin:14px 0 6px;">HAR Export <span class="tag tag-new">NEW</span></h4>
+  <p>Export all network activity as a standard HAR (HTTP Archive) 1.2 file:</p>
+  <ul>
+    <li>Click the <strong>&#8595; HAR</strong> button in the Network toolbar</li>
+    <li>Generates a <code>.har</code> file with all request/response data including headers, body, timing, and query strings</li>
+    <li>Compatible with Chrome DevTools, Firefox DevTools, Postman, and other HAR viewers</li>
+    <li>File is named <code>curlio-export-YYYY-MM-DD.har</code></li>
+  </ul>
+
+  <h4 style="font-size:13px; color:var(--h3); margin:14px 0 6px;">Request Replay <span class="tag tag-new">NEW</span></h4>
+  <p>Re-send any previous request directly from the Network tab:</p>
+  <ul>
+    <li>Each row has a <strong>&#9654;</strong> (play) button on hover</li>
+    <li>Clicking it loads the request&#8217;s method, URL, headers, and body into the active tab and sends it immediately</li>
+    <li>Useful for retrying failed requests or re-running requests after modifying environment variables</li>
+  </ul>
+
+  <h4 style="font-size:13px; color:var(--h3); margin:14px 0 6px;">Network Throttling <span class="tag tag-new">NEW</span></h4>
+  <p>Simulate different network conditions from the Network toolbar dropdown:</p>
+  <table>
+    <tr><th>Profile</th><th>Latency</th><th>Download</th><th>Upload</th></tr>
+    <tr><td>No throttling</td><td>0ms</td><td>&#8734;</td><td>&#8734;</td></tr>
+    <tr><td>Fast 4G</td><td>50ms</td><td>4 Mbps</td><td>3 Mbps</td></tr>
+    <tr><td>Slow 4G</td><td>150ms</td><td>1.5 Mbps</td><td>750 Kbps</td></tr>
+    <tr><td>3G</td><td>300ms</td><td>750 Kbps</td><td>250 Kbps</td></tr>
+    <tr><td>Slow 3G</td><td>2000ms</td><td>400 Kbps</td><td>400 Kbps</td></tr>
+    <tr><td>Offline</td><td>&#8212;</td><td>0</td><td>0</td></tr>
+  </table>
+
+  <h3>Tests Tab <span class="tag tag-new">NEW</span></h3>
+  <p>Aggregated test results from all requests in the session, displayed as a tree grouped by request.</p>
+  <ul>
+    <li><strong>Stats Bar</strong> &#8212; Shows total passed, failed, and total counts at the top</li>
+    <li><strong>Filter</strong> &#8212; Dropdown to show All, Passed only, or Failed only</li>
+    <li><strong>Grouped by Request</strong> &#8212; Tests are grouped under &#8220;GET /api/users&#8221; style labels with pass/total counts</li>
+    <li><strong>Collapsible Groups</strong> &#8212; Click a group header to expand/collapse its tests</li>
+    <li><strong>Pass/Fail Icons</strong> &#8212; &#10003; green for passed, &#10007; red for failed, with error messages shown inline</li>
+    <li><strong>Clear</strong> &#8212; Trash button to reset all test results</li>
+    <li><strong>Script Integration</strong> &#8212; Results come from <code>cl.test()</code> and <code>cl.describe()</code> in post-response scripts</li>
+  </ul>
+  <p>Example script that populates the Tests tab:</p>
+  <pre><code>cl.describe("User API Validation", () =&gt; {
+  cl.test("returns 200 OK", () =&gt; {
+    cl.expect(cl.response.status).toBe(200);
+  });
+  cl.test("response has users array", () =&gt; {
+    cl.expect(cl.response.json).toHaveProperty("users");
+    cl.expect(cl.response.json.users.length).toBeGreaterThan(0);
+  });
+  cl.test("responds within 500ms", () =&gt; {
+    cl.expect(cl.response.duration).toBeLessThan(500);
+  });
+});</code></pre>
+
+  <h3>Variables Tab <span class="tag tag-new">NEW</span></h3>
+  <p>Live inspector showing all active variables across scopes, updated in real-time as environments change or scripts set values.</p>
+  <ul>
+    <li><strong>Scope Groups</strong> &#8212; Variables are organized by scope: <strong>Environment</strong> (from active environment), <strong>Chain Variables</strong> (set via <code>cl.variables.set()</code> or extracted from responses), and <strong>Globals</strong></li>
+    <li><strong>Collapsible Scopes</strong> &#8212; Click scope headers to expand/collapse</li>
+    <li><strong>Search</strong> &#8212; Filter variables by key or value</li>
+    <li><strong>Inline Editing</strong> &#8212; Double-click any variable value to edit it in-place. Press Enter to save or Escape to cancel</li>
+    <li><strong>Live Updates</strong> &#8212; The panel auto-refreshes whenever environment variables change or scripts update chain/global variables</li>
+    <li><strong>Variable Count</strong> &#8212; Each scope header shows the number of variables it contains</li>
+  </ul>
+
+  <h3>Performance Tab <span class="tag tag-new">NEW</span></h3>
+  <p>Performance profiler showing aggregate statistics and trends across all requests in the session.</p>
+  <ul>
+    <li><strong>Stats Grid</strong> &#8212; Overview cards showing: Request Count, Average Duration, P50, P95, P99, Min, Max, and Total Data transferred</li>
+    <li><strong>Bar Chart</strong> &#8212; Visual timeline of the last 50 request response times. Bars are color-coded by speed (green &lt; 200ms, blue &lt; 500ms, orange &lt; 1s, red &gt; 1s). Hover for tooltip with request details</li>
+    <li><strong>Request Table</strong> &#8212; Tabular view of the last 20 requests showing Method, URL, Status, Duration, and Size</li>
+    <li><strong>Percentile Analysis</strong> &#8212; P50 (median), P95, and P99 latency percentiles help identify outliers and tail latency</li>
+  </ul>
+
+  <h3>WebSocket Tab <span class="tag tag-new">NEW</span></h3>
+  <p>Inspector for all WebSocket frames sent and received across all connections in the session.</p>
+  <ul>
+    <li><strong>Frame List</strong> &#8212; Table showing Direction (&#8593; sent / &#8595; received), Data preview, Size, and Timestamp</li>
+    <li><strong>Direction Filter</strong> &#8212; Dropdown to show All frames, Sent only, or Received only</li>
+    <li><strong>Search</strong> &#8212; Filter frames by data content or URL</li>
+    <li><strong>Expandable Rows</strong> &#8212; Click any frame to expand and see the full message payload</li>
+    <li><strong>Color-Coded Direction</strong> &#8212; Sent frames in one color, received in another for quick visual scanning</li>
+    <li><strong>Frame Count</strong> &#8212; Toolbar shows the total number of visible frames</li>
+    <li><strong>Clear</strong> &#8212; Trash button to reset all WebSocket frame history</li>
+    <li><strong>Connection URL</strong> &#8212; Each frame is tagged with the WebSocket URL it belongs to</li>
+  </ul>
+
+  <h3>Cookies Tab</h3>
+  <p>Chromium-style cookie viewer with a domain sidebar and sortable table.</p>
+  <ul>
+    <li><strong>Domain Sidebar</strong> &#8212; Lists all cookie domains with per-domain counts. Click &#8220;All domains&#8221; to view everything, or select a specific domain to filter</li>
+    <li><strong>Sortable Table</strong> &#8212; Columns: Name, Value, Domain, Path, Expires/Max-Age, Size, HttpOnly (&#10003;), Secure (&#10003;), SameSite. Click any column header to sort ascending/descending</li>
+    <li><strong>Search</strong> &#8212; Filter cookies by name, domain, or value with debounced input</li>
+    <li><strong>Copy</strong> &#8212; Click the copy icon on any cookie row to copy <code>name=value</code> to clipboard</li>
+    <li><strong>Delete</strong> &#8212; Remove individual cookies with the trash icon</li>
+    <li><strong>Clear Domain</strong> &#8212; When a domain is selected, the trash button clears all cookies for that domain</li>
+    <li><strong>Clear All</strong> &#8212; When viewing all domains, clears the entire cookie jar</li>
+    <li><strong>Refresh</strong> &#8212; Reload cookies from the store</li>
+    <li><strong>Cookie Count</strong> &#8212; Toolbar shows the number of displayed cookies</li>
+    <li><strong>Session vs Persistent</strong> &#8212; Cookies without an expiry show &#8220;Session&#8221;; expired cookies show &#8220;Expired&#8221;</li>
+  </ul>
+
+  <h3>Status Bar Footer</h3>
+  <p>The bottom status bar provides quick-access toggle buttons for DevTools tabs:</p>
+  <ul>
+    <li><strong>Console</strong>, <strong>Network</strong>, <strong>Tests</strong>, <strong>Perf</strong>, and <strong>Cookies</strong> buttons with active state highlighting</li>
+    <li>Clicking an already-active tab closes the DevTools panel</li>
+    <li>Clicking a different tab switches to that tab and opens the panel if closed</li>
+    <li><strong>SSL Indicator</strong> &#8212; Shield icon showing whether SSL verification is enabled or disabled</li>
+  </ul>
+
+  <h3>Panel Controls</h3>
+  <ul>
+    <li><strong>Resizable</strong> &#8212; Drag the top edge of the panel to resize (minimum height enforced)</li>
+    <li><strong>Close Button</strong> &#8212; &times; button on the right side of the tab bar to dismiss the panel</li>
+    <li><strong>Lazy Loaded</strong> &#8212; The entire DevTools panel is loaded via <code>React.lazy</code> and <code>Suspense</code> to reduce the initial bundle size</li>
+  </ul>
+  <a class="back-to-top" href="#top">&#8593; Top</a>
+
+  <!-- 21. GraphQL Support -->
+  <h2 id="graphql">21. GraphQL Support <span class="tag tag-new">NEW</span></h2>
+  <h3>GraphQL Tab</h3>
+  <ul>
+    <li>Use the icon rail on the left side of the request workspace to switch between <strong>REST API</strong> and <strong>GraphQL</strong></li>
+    <li>The rail shows the current mode at the top and expands floating labels over the workspace when hovered or keyboard-focused</li>
+    <li>Switching to GraphQL preserves the previous REST method and body type; switching back restores them</li>
+    <li>Contains a <strong>Query</strong> editor, a <strong>Variables</strong> editor (JSON), and an <strong>Operation Name</strong> field</li>
+    <li>Only the relevant Body or GraphQL tab is shown for the selected mode</li>
+  </ul>
+  <h3>Sending GraphQL Requests</h3>
+  <ul>
+    <li>Requests are sent as <code>POST</code> with a JSON body: <code>{ query, variables, operationName }</code></li>
+    <li><code>Content-Type: application/json</code> is set automatically</li>
+    <li>The Body tab shows a redirect hint pointing back to the GraphQL tab while this mode is active</li>
+  </ul>
+  <h3>Schema Introspection</h3>
+  <ul>
+    <li>Click <strong>Introspect Schema</strong> to run the standard GraphQL introspection query against the request URL</li>
+    <li>The request&#8217;s current headers/auth are reused, so protected endpoints introspect correctly</li>
+    <li>Results appear in a collapsible schema explorer with <strong>Query</strong>, <strong>Mutation</strong>, and <strong>Subscription</strong> sections</li>
+    <li>Each field lists its arguments (name: type) and return type; field descriptions are shown when available</li>
+    <li>Introspection errors (network failure, non-JSON response, GraphQL errors) are shown inline</li>
+  </ul>
+  <a class="back-to-top" href="#top">&#8593; Top</a>
+
+  <!-- 22. AI Assistant -->
+  <h2 id="ai-assistant">22. AI Assistant <span class="tag tag-new">NEW</span></h2>
+  <h3>Response Explainer</h3>
+  <ul>
+    <li>Disabled by default &#8212; enable it in <strong>Settings &gt; AI &gt; Enable AI Features</strong></li>
+    <li>Once enabled, a textured <strong>AI Explain</strong> button appears in the response toolbar across all response tabs</li>
+    <li>Opens a detailed popup with an overview, Body, Headers, Status, and Timing findings, recommended next steps, and a risk level (low/medium/high)</li>
+    <li>Select a section, enter a question, and click <strong>Ask</strong> for a focused answer while keeping the overview visible</li>
+    <li>Rule-based fallback results are labeled. Binary bodies are omitted; text-body analysis covers at most the first 5,000 characters, with truncation disclosed. Unavailable network timings are not inferred</li>
+  </ul>
+  <h3>Providers</h3>
+  <ul>
+    <li><strong>Remote (deterministic fallback)</strong> &#8212; Default provider; produces stable, rule-based explanations with no network calls</li>
+    <li><strong>Ollama (local)</strong> &#8212; Uses a locally running Ollama model; configurable URL and model name</li>
+    <li><strong>ChatGPT (OpenAI)</strong> &#8212; Uses the OpenAI Chat Completions API; requires an API key, with optional custom base URL and model</li>
+    <li><strong>Claude (Anthropic)</strong> &#8212; Uses the Anthropic Messages API; requires an API key, with optional custom base URL and model</li>
+    <li>Only the settings relevant to the selected provider are shown in Settings &gt; AI</li>
+  </ul>
+  <h3>Privacy &amp; Fallback</h3>
+  <ul>
+    <li>Sensitive headers (Authorization, Cookie, API keys) are redacted before any context is sent to a provider</li>
+    <li>&#8220;Local First for Sensitive Tasks&#8221; routes response explanation to Ollama first when available, before falling back to the configured provider</li>
+    <li>If a provider request fails, the app automatically falls back through the remaining providers, ending in the deterministic fallback, so a result is always shown</li>
+  </ul>
+  <a class="back-to-top" href="#top">&#8593; Top</a>
+
+  <!-- 23. All Features -->
+  <h2 id="terminal-cli">23. Terminal Command (CLI)</h2>
+  <p>Curlio includes a terminal client requiring Node.js 18 or newer. From the project directory, use <code>npm run cli -- help</code> or <code>node cli/curlio.js --help</code>. Run <code>npm link</code> to expose <code>curlio</code> on your npm global PATH, then verify with <code>curlio --version</code>. A desktop installation does not necessarily install the PATH command. The compatibility alias <code>culio</code> is also supported.</p>
+  <h3>Quick Examples</h3>
+  <pre>curlio GET :3000/health
+curlio POST https://api.example.com/users 'name=Jane Smith' 'active:=true'
+curlio GET https://api.example.com/users 'page==2'
+curlio --env ./env.json --var baseUrl=https://api.example.com GET '{{baseUrl}}/users'
+curlio --offline --ignore-stdin POST https://example.test/users 'name=Preview'
+curlio run --file ./collection.json --env ./env.json --fail-fast
+curlio run --file ./collection.json --reporter json --ignore-stdin</pre>
+  <h3>Request Syntax</h3>
+  <table>
+    <tr><th>Argument</th><th>Meaning</th></tr>
+    <tr><td><code>Header:value</code></td><td>Request header</td></tr>
+    <tr><td><code>key=value</code></td><td>JSON string, or form field with <code>--form</code></td></tr>
+    <tr><td><code>key:=json</code></td><td>Valid raw JSON value; malformed JSON fails instead of becoming a string</td></tr>
+    <tr><td><code>key==value</code></td><td>URL query parameter</td></tr>
+    <tr><td><code>key@/path/file</code></td><td>Multipart file upload</td></tr>
+    <tr><td><code>--raw 'body'</code></td><td>Raw request body</td></tr>
+  </table>
+  <p>Quote arguments containing spaces, variable references, and shell-special characters. Single quotes work in Bash, zsh, and PowerShell; use double quotes in Windows Command Prompt. Bare hosts use HTTPS; <code>:3000/path</code> uses localhost over HTTP. Piped stdin becomes the request body unless <code>--ignore-stdin</code> is supplied.</p>
+  <h3>Help, Options, and Automation</h3>
+  <ul>
+    <li><code>curlio --help</code> and <code>curlio run --help</code> show usage. <code>-h</code> means response headers, not help; <code>-v</code> prints request/response details and <code>-vv</code> adds timing.</li>
+    <li><code>--timeout 5000</code> sets a positive timeout in milliseconds. Retry counts and delays must be nonnegative integers. Unknown options and missing values fail before sending.</li>
+    <li><code>--env</code> accepts Postman environments, flat JSON objects, or variable arrays. Repeat <code>--var key=value</code> to override file values. Disabled variables are ignored.</li>
+    <li>Collection/request JSON files run sequentially. Use <code>--retry</code>, <code>--retry-on</code>, and <code>--fail-fast</code> to control retries and stopping. Reporters: <code>json</code>, <code>jsonl</code>, <code>tap</code>, <code>junit</code>.</li>
+    <li>CLI execution is separate from the desktop script sandbox: do not assume exported GUI pre/post scripts or Library functions execute.</li>
+    <li><code>--offline</code> previews without HTTP traffic, but may print secrets. Avoid <code>--insecure</code> in production because it disables TLS certificate verification.</li>
+  </ul>
+  <table>
+    <tr><th>Exit Code</th><th>Meaning</th></tr>
+    <tr><td>0</td><td>Successful completion; direct HTTP errors default to 0 without <code>--check-status</code></td></tr>
+    <tr><td>1</td><td>Invalid arguments, file/network error, or failed collection run</td></tr>
+    <tr><td>3 / 4 / 5</td><td>Direct request with <code>--check-status</code>: final 3xx / 4xx / 5xx status</td></tr>
+  </table>
+  <p>Runner exit policy defaults to <code>strict</code>; <code>flaky-allowed</code> permits recovered retries and <code>soft</code> relaxes failures. <code>--check-status</code> still enforces runner failure status. If the command is missing, use <code>node cli/curlio.js --help</code> and check your npm global PATH.</p>
+  <a class="back-to-top" href="#top">&#8593; Top</a>
+
+  <h2 id="all-features">24. All Features</h2>
+
+  <h3>Requests &amp; Editing</h3>
+  <ul>
+    <li>Tabbed Interface &#8212; Multiple requests simultaneously with session persistence</li>
+    <li>HTTP Methods &#8212; GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS</li>
+    <li>HTTP/2 Support &#8212; Automatic protocol negotiation</li>
+    <li>Body Types &#8212; JSON, XML, Text, Form, Multipart with file upload</li>
+    <li>CodeMirror 6 Editors &#8212; Full-featured editors with syntax highlighting, line numbers, code folding, and bracket matching</li>
+    <li>JSON Beautify &amp; Minify &#8212; One-click format or compress</li>
+    <li>JSON Linting &#8212; Inline error markers for malformed JSON, ignoring <code>{{variable}}</code> placeholders</li>
+    <li>Search &#8212; Integrated CodeMirror search with &#8220;X of Y&#8221; match count in both editors</li>
+    <li>Active Line Highlight &#8212; Cursor row highlighted in both editors</li>
+    <li>Indent Guides &#8212; Vertical indentation markers for nested structures</li>
+    <li>Rectangular Selection &#8212; Alt+drag for column selection</li>
+    <li>Scroll Past End &#8212; Last line scrollable to viewport center</li>
+    <li>Custom Tab Size &#8212; Configurable 2/4/8-space indentation</li>
+    <li>Vim Keybindings &#8212; Optional Vim-style modal editing</li>
+    <li>Bulk Edit Mode &#8212; Plaintext editing for headers and params</li>
+    <li>Description Column &#8212; Optional notes per header/param row</li>
+    <li>Tab Badges &#8212; Active count, body type, auth mode, script indicators</li>
+    <li>Header Autocomplete &#8212; Intelligent header name/value suggestions</li>
+    <li>URL Autocomplete &#8212; Fuzzy-matched suggestions from history &amp; collections</li>
+    <li>Form Data Toggle &#8212; Per-field JSON/Text switch with inline beautify</li>
+    <li>Form Detection Hint &#8212; Auto-detect URL-encoded body &amp; offer conversion</li>
+    <li>cURL Import &amp; Export &#8212; Paste cURL to auto-populate; right-click to Copy as cURL</li>
+    <li>Cancel Request &#8212; Abort in-flight requests with one click</li>
+    <li>Save Dialog &#8212; Name validation, nested folder picker, URL-derived default names</li>
+    <li>Auto-Sync &#8212; Edits sync back to saved collections</li>
+  </ul>
+
+  <h3>Response Viewer</h3>
+  <ul>
+    <li>View Modes &#8212; Tree, Beautified, Raw, HTML Preview</li>
+    <li>Response Info &#8212; Status, protocol, timing, size, headers</li>
+    <li>Chrome-Style JSON Tree &#8212; Disclosure triangles, indent guides, lazy rendering</li>
+    <li>JSON Hover Tooltip &#8212; Hover values to see JSONPath, type, and string length</li>
+    <li>JSON Context Menu &#8212; Right-click to Copy Path (JSONPath) or Copy Value</li>
+    <li>Header Filter &amp; Copy &#8212; Filter, copy individual, or copy all response headers</li>
+    <li>Common Absent Headers &#8212; Collapsible section showing well-known headers not present</li>
+    <li>Response Diff &#8212; Compare against saved examples or clipboard with LCS diff, synchronized scroll</li>
+    <li>Response Time Graph &#8212; Bar chart with min/avg/P95/max stats and trend indicator</li>
+    <li>NDJSON Display &#8212; Auto-detect newline-delimited JSON with collapsible per-record tree view</li>
+    <li>SVG Preview &#8212; Render SVG visually in Preview tab with formatted XML source</li>
+    <li>Binary Detection &amp; Download &#8212; Auto-detect binary responses with Save to File (55+ MIME types)</li>
+  </ul>
+
+  <h3>Authentication &amp; Security</h3>
+  <ul>
+    <li>Authentication &#8212; Bearer, Basic Auth, API Key, OAuth 2.0</li>
+    <li>OAuth 2.0 &#8212; Authorization Code (PKCE), Client Credentials, Password grants with auto-refresh</li>
+    <li>Collection-Level Auth &#8212; Default auth per collection; requests inherit via &#8220;Inherit from Collection&#8221;</li>
+    <li>Auth Inheritance Preview &#8212; Visual preview of inherited auth type and masked credentials</li>
+    <li>Cross-Origin Credential Stripping &#8212; Cookie and Authorization headers stripped on cross-origin redirects</li>
+  </ul>
+
+  <h3>Environment Variables</h3>
+  <ul>
+    <li>Environment Variables &#8212; <code>{{var}}</code> substitution in URLs, headers, body, auth</li>
+    <li>Colors &amp; Icons &#8212; 40 colors and 40 emoji icons for visual identification</li>
+    <li>Env Autocomplete &#8212; Type <code>{{</code> in any input for variable suggestions</li>
+    <li>Env Hover Preview &#8212; Tooltip preview of variable values in URL bar</li>
+    <li>Secret Variables &#8212; Per-variable masking with show/hide toggle; secrets masked in autocomplete</li>
+    <li>Duplicate, Search, Copy Reference &#8212; Clone environments, filter variables, copy <code>{{varName}}</code></li>
+    <li>Import &amp; Export &#8212; Postman-compatible format with secret preservation and roundtrip compatibility</li>
+  </ul>
+
+  <h3>Collections &amp; Workspace</h3>
+  <ul>
+    <li>Workspace &amp; Nested Folders &#8212; Deeply nested hierarchy with drag &amp; drop reordering</li>
+    <li>Quick Search (&#8984;+K) &#8212; Global fuzzy search across all collections by name, URL, or method</li>
+    <li>Collection Search &amp; Filter &#8212; Inline sidebar search filtering the entire collection tree</li>
+    <li>Bulk Selection Mode &#8212; Multi-select requests for batch delete, move, or export</li>
+    <li>Collection Settings &#8212; Per-collection name, description, statistics, and authentication</li>
+    <li>Request Examples &#8212; Save and manage multiple response examples per request</li>
+    <li>+ New Dropdown &#8212; Unified button to create Request, Collection, or Environment</li>
+    <li>Context Menus &#8212; Rename, Duplicate, Copy as cURL / 12 languages, Move, Delete, Export</li>
+    <li>History &#8212; Auto-saved with lazy loading, method/status filters, and cursor-based pagination</li>
+  </ul>
+
+  <h3>Scripts &amp; Testing</h3>
+  <ul>
+    <li>Pre-Request Scripts &#8212; JavaScript code to modify headers, URL, body, and set variables</li>
+    <li>Post-Response Scripts &#8212; JavaScript code to validate, log, and extract data</li>
+    <li>Script Assertions &#8212; <code>cl.test()</code> and <code>cl.expect()</code> with 8 assertion methods</li>
+    <li>Script Sandbox &#8212; Secure execution with blocked dangerous globals</li>
+    <li>Sandbox Packages &#8212; Bundled CryptoJS (4.2.0) and uuid (11.1.0) available without import</li>
+    <li>Insert Snippet &#8212; Searchable popover with 43+ categorized code snippets</li>
+    <li>Autocompletions &#8212; 17 <code>cl.*</code> completions and package-specific completions</li>
+    <li>Tests Tab &#8212; Response panel tab with pass/fail summary and Generate Tests button</li>
+  </ul>
+
+  <h3>DevTools Panel</h3>
+  <ul>
+    <li>DevTools Panel &#8212; Persistent resizable bottom panel with Console, Network, and Cookies tabs</li>
+    <li>Console &#8212; Session-wide log viewer with level/source filters, search, collapsible JSON trees, and auto-scroll</li>
+    <li>Network &#8212; Chrome-style request list with detail side panel (Headers, Preview, Response sub-tabs)</li>
+    <li>Cookies &#8212; Chromium-style viewer with domain sidebar, sortable 9-column table, search, and bulk actions</li>
+    <li>Footer Toggles &#8212; Status bar buttons with active-state highlighting and SSL indicator</li>
+  </ul>
+
+  <h3>Collection Runner</h3>
+  <ul>
+    <li>Collection Runner &#8212; Batch-execute requests with configurable delay, iterations, retries, and stop-on-failure</li>
+    <li>Runner Assertions &#8212; Pass/fail rules (status code, response time, body, headers, JSON path)</li>
+    <li>Variable Extraction &#8212; Chain responses by extracting values into runner variables</li>
+    <li>Data-Driven Runs &#8212; Import CSV/JSON to parameterize iterations with sample file downloads</li>
+    <li>Run History &amp; Export &#8212; Persisted run records with stats; export complete reports as JSON</li>
+    <li>Request Chaining &#8212; Extract response values into variables for subsequent requests (without the runner)</li>
+  </ul>
+
+  <h3>Import &amp; Export</h3>
+  <ul>
+    <li>Postman Import/Export &#8212; Collections and environments in Postman v2.0/v2.1 format</li>
+    <li>HAR Import &#8212; HTTP Archive 1.2 files with auto-detection, header filtering, and deduplication</li>
+    <li>Code Generator &#8212; Generate code in 12 languages (cURL, JS Fetch/Axios, Python, Go, PHP, Ruby, C#, Java, Swift, Rust, PowerShell)</li>
+    <li>Copy As&#8230; &#8212; Context menu with all 12 code generation formats</li>
+    <li>API Documentation &#8212; Export Markdown API docs from collection folders</li>
+    <li>OpenAPI 3.0.3 &#8212; Export collections as OpenAPI specification JSON</li>
+  </ul>
+
+  <h3>Cookies &amp; WebSocket</h3>
+  <ul>
+    <li>Cookie Manager &#8212; View, add, edit, delete, and search cookies grouped by domain</li>
+    <li>Automatic Cookie Handling &#8212; Capture Set-Cookie headers and inject matching cookies (RFC 6265)</li>
+    <li>Cookie Persistence &#8212; Real-time persistence to database on every mutation</li>
+    <li>WebSocket Tester &#8212; Connect to ws:///wss:// endpoints, send/receive messages, filter, custom headers</li>
+  </ul>
+
+  <h3>GraphQL &amp; AI</h3>
+  <ul>
+    <li>GraphQL Tab &#8212; Dedicated Query, Variables (JSON), and Operation Name editors per request</li>
+    <li>Schema Introspection &#8212; Introspect Schema button fetches and displays Query/Mutation/Subscription fields with args and return types</li>
+    <li>GraphQL Sending &#8212; Auto-switches to POST with <code>{query, variables, operationName}</code> JSON body</li>
+    <li>AI Response Explainer &#8212; Optional summary, key points, next steps, and risk level for the current response</li>
+    <li>Multi-Provider AI &#8212; Deterministic fallback, Ollama (local), ChatGPT (OpenAI), or Claude (Anthropic)</li>
+    <li>AI Privacy Safeguards &#8212; Sensitive header redaction and automatic provider fallback</li>
+  </ul>
+
+  <h3>Application &amp; UI</h3>
+  <ul>
+    <li>Dark / Light Theme &#8212; Toggleable and persisted with theme-aware startup</li>
+    <li>Resizable Panels &#8212; Drag to resize sidebar, request/response split, and DevTools panel</li>
+    <li>Persistent Storage &#8212; Collections, environments, history &amp; tab sessions saved locally</li>
+    <li>Configurable Settings &#8212; Timeout, SSL, redirects, response size limits, proxy, default headers</li>
+    <li>Toast Notifications &#8212; Non-blocking feedback for user actions</li>
+    <li>Keyboard Shortcuts &#8212; Visual overlay reference panel</li>
+    <li>Error Hints &amp; Error Boundary &#8212; Context-sensitive messages and graceful crash recovery</li>
+  </ul>
+  <a class="back-to-top" href="#top">&#8593; Top</a>
+
+  <!-- 24. Changelog -->
+  <h2 id="changelog">25. Changelog</h2>
+  <h3>v2026.10.0 (Current)</h3>
+  <ul>
+    <li><strong>Collection Variable Improvements</strong> &#8212; Initial/current values, fallback resolution, effective source and usage, duplicate and override indicators, and initial-value Postman exports</li>
+    <li><strong>History Comparison &amp; Dependency Graph</strong> &#8212; Compare an execution with a previous matching history entry and inspect request-variable dependencies in the collection runner</li>
+    <li><strong>Response and Workspace Updates</strong> &#8212; AI Explain popup, request-failure retry, missing-variable notices, clearer unsaved states, and a bottom-bar layout control</li>
+    <li><strong>Adjustable Workspace</strong> &#8212; Persisted draggable stacked/side-by-side request and response panes, keyboard resizing, equal-split reset, and automatic narrow-window stacking</li>
+    <li><strong>Compact Sidebar &amp; Response Toolbar</strong> &#8212; Denser collection rows with method badges and tree guides; grouped response metrics and clearly labeled Search, Copy, and Save actions</li>
+    <li><strong>Draft Recovery &amp; Command Palette</strong> &#8212; Unsaved-close confirmation, the latest ten closed requests recoverable during the session, and Cmd/Ctrl+K commands for requests, environments, tools, layouts, and tabs</li>
+    <li><strong>Variable Inspector</strong> &#8212; Hover a variable reference or position the caret inside one in a native field to inspect current and initial values and their source in a compact card. Native-field cards anchor to the token, stay within the window, and do not overlap autocomplete. Long values scroll within the card. Open Environment is reachable by mouse or Tab and selects its editor without switching the active environment. Escape dismisses the card. Both secret values are masked; dynamic variables show descriptions</li>
+    <li><strong>Workspace Tab UX</strong> <span class="tag tag-new">NEW</span> &#8212; Navigate open requests and tools with the arrow keys, or jump to the first or last tab with Home and End. Selected and keyboard-focus states are clearer, and each tab is associated with its workspace panel</li>
+    <li><strong>GraphQL Support with Schema Introspection</strong> <span class="tag tag-new">NEW</span> &#8212; Dedicated GraphQL tab in the request pane with a Query editor, Variables (JSON) editor, and Operation Name field. Click <strong>Introspect Schema</strong> to run the standard GraphQL introspection query against the endpoint (using the request&#8217;s current auth/headers) and browse Query/Mutation/Subscription fields with their arguments and return types in a collapsible schema explorer. Editing the query automatically switches the request to send a POST with a <code>{query, variables, operationName}</code> JSON body and <code>Content-Type: application/json</code></li>
+    <li><strong>AI Response Explainer</strong> <span class="tag tag-new">NEW</span> &#8212; Open the AI Explain popup from the response toolbar for a detailed overview and section-specific questions. Disabled by default; enable it in Settings &gt; AI</li>
+    <li><strong>Multi-Provider AI Support</strong> <span class="tag tag-new">NEW</span> &#8212; Choose between a deterministic local fallback (no network calls), local Ollama, ChatGPT (OpenAI), or Claude (Anthropic) as the AI provider, each configurable with its own API key/URL/model in Settings &gt; AI</li>
+    <li><strong>AI Privacy Safeguards</strong> <span class="tag tag-new">NEW</span> &#8212; Sensitive headers (Authorization, Cookie, API keys) are redacted before any context is sent to an AI provider. A &#8220;Local First for Sensitive Tasks&#8221; toggle prefers Ollama for response explanation when available. If a provider fails, requests automatically fall back through remaining providers so a result is always returned</li>
+  </ul>
+  <h3>v2026.8.0</h3>
+  <ul>
+    <li><strong>REST and GraphQL Modes</strong> <span class="tag tag-new">NEW</span> &#8212; Switch API modes from the slim left rail. REST and GraphQL requests have separate tab groups; each mode shows only its own request tabs. New Request opens in the currently selected mode, and switching modes preserves the other mode&#8217;s open requests</li>
+    <li><strong>GraphQL Query and Variables Editors</strong> <span class="tag tag-new">NEW</span> &#8212; GraphQL requests provide separate Query, Variables (JSON), Headers, and Authorization tabs. The method selector is hidden in GraphQL mode, which sends requests as POST with a JSON <code>query</code>, <code>variables</code>, and optional <code>operationName</code> payload</li>
+    <li><strong>GraphQL Editing Tools</strong> <span class="tag tag-new">NEW</span> &#8212; Format GraphQL queries, lint common syntax issues, and validate, format, or minify variables JSON before sending</li>
+    <li><strong>GraphQL Schema Introspection</strong> <span class="tag tag-new">NEW</span> &#8212; Introspect an endpoint using the current request authentication and headers, then browse Query, Mutation, and Subscription fields with arguments and return types</li>
+    <li><strong>GraphQL History Persistence</strong> <span class="tag tag-new">NEW</span> &#8212; Request history stores and restores the GraphQL query, variables, and operation name so requests can be replayed</li>
+    <li><strong>AI Provider Settings</strong> <span class="tag tag-new">NEW</span> &#8212; Configure the deterministic local fallback, Ollama, ChatGPT (OpenAI), or Claude (Anthropic) in Settings &gt; AI, with provider-specific options and sensitive-header redaction</li>
+  </ul>
+  <h3>v2026.5.2</h3>
+  <ul>
+    <li><strong>Collection-Level Variables</strong> <span class="tag tag-new">NEW</span> &#8212; Define variables scoped to a collection or folder in the Variables tab of Collection Settings. Variables use the <code>{{variableName}}</code> syntax and are resolved in URLs, headers, body, auth, and query params. Child folders inherit parent variables and can override them. Accessible in scripts via <code>cl.collectionVariables.get(key)</code> / <code>.set(key, value)</code> / <code>.toObject()</code>. Collection variables appear in the autocomplete dropdown. Fully compatible with Postman import/export (<code>variable</code> arrays at collection and folder level)</li>
+    <li><strong>JSON Schema Validation in Scripts</strong> <span class="tag tag-new">NEW</span> &#8212; <code>cl.expect(value).toMatchSchema(schema)</code> assertion validates response bodies against JSON Schema Draft 7 (type, properties, required, items, enum, format, pattern, min/max). Also available via <code>cl.validateSchema(data, schema)</code> for manual validation with detailed error arrays</li>
+    <li><strong>Shared Script Library (cl.retry)</strong> <span class="tag tag-new">NEW</span> &#8212; <code>cl.retry(n, delay, fn)</code> helper retries an async function up to n times with configurable delay between attempts (max 10 retries, 5s delay cap). Useful for polling APIs until a resource is ready</li>
+    <li><strong>Range Assertion (toBeWithin)</strong> <span class="tag tag-new">NEW</span> &#8212; <code>cl.expect(value).toBeWithin(min, max)</code> asserts a numeric value falls within an inclusive range. Perfect for response time thresholds: <code>cl.expect(cl.response.duration).toBeWithin(100, 500)</code></li>
+    <li><strong>Parallel Collection Runner</strong> <span class="tag tag-new">NEW</span> &#8212; New &ldquo;Parallel&rdquo; execution mode in the Collection Runner runs N requests concurrently (configurable concurrency 1&ndash;10) instead of strictly sequential. Ideal for load simulation and faster batch testing of independent endpoints</li>
+    <li><strong>Conditional Request Execution</strong> <span class="tag tag-new">NEW</span> &#8212; Skip or execute individual requests in the Collection Runner based on JavaScript expressions evaluated against environment and extracted variables. Supports comparisons, logical operators, and variable existence checks</li>
+    <li><strong>HTML Report Export</strong> <span class="tag tag-new">NEW</span> &#8212; Export Collection Runner results as a self-contained styled HTML report with pass/fail summary cards, response time bar charts, per-request assertion details, and iteration info. Dark-themed with print-ready styling</li>
+    <li><strong>JSONPath Query Bar</strong> <span class="tag tag-new">NEW</span> &#8212; Type JSONPath expressions (e.g., <code>$.data[*].name</code>, <code>$..id</code>) in the response viewer to filter and extract matching values. Supports dot notation, bracket notation, wildcards (<code>*</code>), recursive descent (<code>..</code>), array slicing (<code>[0:3]</code>), and filter expressions (<code>[?(@.active==true)]</code>)</li>
+    <li><strong>Response Schema Inference</strong> <span class="tag tag-new">NEW</span> &#8212; One-click button to auto-generate a JSON Schema from the current response body. Detects types, required fields, string formats (email, UUID, date-time, URI), and nested structures. Copy the schema for use in <code>cl.expect().toMatchSchema()</code></li>
+    <li><strong>Response Size Breakdown</strong> <span class="tag tag-new">NEW</span> &#8212; Visual bar chart showing which top-level JSON keys contribute most to response payload size. Sorted by size with percentage indicators &mdash; useful for identifying optimization targets in large API responses</li>
+    <li><strong>Binary/Hex Viewer</strong> <span class="tag tag-new">NEW</span> &#8212; Hex dump view for non-text responses (images, protobuf, binary) with byte offset, hex values, and ASCII columns. Shows up to 4 KB of decoded content</li>
+    <li><strong>Environment Comparison View</strong> <span class="tag tag-new">NEW</span> &#8212; Side-by-side diff of any two environments showing added, removed, changed, and unchanged variables with color-coded markers. Swap button to reverse comparison direction. Summary badges show diff counts at a glance</li>
+    <li><strong>Variable Usage Analytics</strong> <span class="tag tag-new">NEW</span> &#8212; Click any environment variable to see which requests reference it across all collections. Shows collection name, request name, and location (URL, Headers, Body, Auth, Params, Scripts)</li>
+    <li><strong>.env File Import</strong> <span class="tag tag-new">NEW</span> &#8212; Import <code>.env</code> files directly as environment variables. Supports <code>KEY=VALUE</code>, quoted values, <code>export</code> prefix, comments, escape sequences, and auto-detection of secret variables (password, token, api_key patterns)</li>
+    <li><strong>WebSocket Auto-Reconnect</strong> <span class="tag tag-new">NEW</span> &#8212; Configurable automatic reconnection with exponential backoff (base delay × 2^attempt). Set max retry count per connection. Status messages show reconnection countdown and attempt progress</li>
+    <li><strong>WebSocket Message Templates</strong> <span class="tag tag-new">NEW</span> &#8212; Save frequently-sent WebSocket messages as named templates for instant resend. Templates persist across sessions via localStorage</li>
+    <li><strong>WebSocket Ping/Pong Monitor</strong> <span class="tag tag-new">NEW</span> &#8212; Configurable ping interval to monitor connection health. Displays latency measurements for active connections</li>
+    <li><strong>Request Waterfall Timeline</strong> <span class="tag tag-new">NEW</span> &#8212; Gantt-style chart in the DevTools Network panel showing DNS/TCP/TLS/TTFB/Download phases stacked across multiple requests. Color-coded phases with legend, hover tooltips showing exact durations, and total timing summary</li>
+    <li><strong>Network Throttling Profiles</strong> <span class="tag tag-new">NEW</span> &#8212; Simulate slow network conditions (Slow 3G, Fast 3G, 4G LTE, DSL, Slow Wi-Fi) for timeout and performance testing. Custom profile support with configurable download/upload bandwidth and added latency</li>
+    <li><strong>Request Comparison</strong> <span class="tag tag-new">NEW</span> &#8212; Select two saved requests and view a structured diff showing differences in method, URL, headers, query parameters, body (type and content), and authentication configuration</li>
+    <li><strong>Request Pinning</strong> <span class="tag tag-new">NEW</span> &#8212; Pin frequently-used requests to a quick-access bar above the tab bar. Click to open, hover to see URL. Pinned requests persist across sessions</li>
+    <li><strong>GraphQL Body Type</strong> <span class="tag tag-new">NEW</span> &#8212; Dedicated body mode with separate Query, Variables, and Operation Name fields. Query editor with syntax placeholder, variables editor for JSON parameters, and automatic <code>Content-Type: application/json</code> with proper GraphQL body structure</li>
+  </ul>
+  <h3>v2026.5.1</h3>
+  <ul>
+    <li><strong>Pre-Request &amp; Post-Response Scripts</strong> <span class="tag tag-new">NEW</span> &#8212; Dedicated Pre-request and Post-response editor tabs are available for REST and GraphQL requests. Scripts run before sending a request or after receiving a response and use a sandboxed <code>cl</code> context object with safe access to request/response data, environment variables, and chain variables. The sandbox blocks dangerous globals (<code>window</code>, <code>document</code>, <code>eval</code>, <code>fetch</code>, etc.) while providing built-in JS primitives and two bundled npm packages</li>
+    <li><strong>Script Assertions (cl.test &amp; cl.expect)</strong> <span class="tag tag-new">NEW</span> &#8212; Post-response scripts support <code>cl.test("name", fn)</code> for named test cases with <code>cl.expect(value)</code> providing 8 assertion methods: <code>toBe</code>, <code>toEqual</code>, <code>toContain</code>, <code>toBeTruthy</code>, <code>toBeFalsy</code>, <code>toBeGreaterThan</code>, <code>toBeLessThan</code>, <code>toHaveProperty</code></li>
+    <li><strong>Tests Tab</strong> <span class="tag tag-new">NEW</span> &#8212; Dedicated response panel tab showing test results with a pass/total summary badge (green when all pass, red on failures). Each test shows &#10003;/&#10007; icon, test name, and error details for failures</li>
+    <li><strong>Generate Tests</strong> <span class="tag tag-new">NEW</span> &#8212; One-click button in the Tests tab empty state that auto-generates test assertions from the current response: status code check, response time threshold, valid JSON check, array/object detection, required fields, and first primitive value assertion. Activates the post-response script editor with the generated code</li>
+    <li><strong>Script Toolbar</strong> <span class="tag tag-new">NEW</span> &#8212; Four-button toolbar above the script editor: Insert Snippet (searchable popover with 43+ categorized snippets across 6 categories), Packages panel (CryptoJS 4.2.0 and uuid 11.1.0 with click-to-insert), Copy code with checkmark feedback, and Prettify with brace-aware re-indentation</li>
+    <li><strong>Script Editor</strong> <span class="tag tag-new">NEW</span> &#8212; CodeMirror 6 editor for scripts with JavaScript syntax highlighting, line numbers, bracket matching, code folding, search, autocompletions for <code>cl.*</code> (17 entries) and package APIs (<code>uuid.*</code>, <code>CryptoJS.*</code>), and placeholder help text showing categorized examples</li>
+    <li><strong>Sandbox Packages</strong> <span class="tag tag-new">NEW</span> &#8212; <code>uuid</code> (v11.1.0) for UUID generation and <code>CryptoJS</code> (v4.2.0) for hashing, HMAC, and encryption are available in scripts without any import statement. Built-in globals include JSON, Math, Date, RegExp, atob/btoa, and more</li>
+    <li><strong>Script Console Separation</strong> <span class="tag tag-new">NEW</span> &#8212; Script output (<code>cl.log</code>, <code>cl.warn</code>, <code>cl.error</code>) is displayed in a separate Console tab, while test results have their own dedicated Tests tab</li>
+    <li><strong>Script Tab Badge</strong> <span class="tag tag-new">NEW</span> &#8212; The Scripts request tab shows a dot indicator when pre-request or post-response scripts contain code</li>
+    <li><strong>DevTools Panel</strong> <span class="tag tag-new">NEW</span> &#8212; Persistent resizable bottom panel with three tabs (Console, Network, Cookies) inspired by Chrome DevTools. Opened from status bar footer buttons. Features a close button, resizable height by dragging the top edge, and tab-switching from the footer</li>
+    <li><strong>DevTools Console</strong> <span class="tag tag-new">NEW</span> &#8212; Persistent log viewer for script output (<code>cl.log</code>, <code>cl.warn</code>, <code>cl.error</code>) that accumulates entries across requests (up to 500). Features level filtering (All/Log/Info/Warning/Error), source filtering (User/System), debounced text search, collapsible JSON tree rendering for structured data, auto-scroll to latest, HH:MM:SS timestamps, entry count badge, and clear button</li>
+    <li><strong>DevTools Network</strong> <span class="tag tag-new">NEW</span> &#8212; Chrome DevTools&#8211;style network request list showing all HTTP requests with columns: Name (method + path), Status (color-coded 2xx/3xx/4xx/5xx/ERR), Type (content type), Size, and Time. Click any request to open a detail side panel with Headers (general info, collapsible response/request headers, request payload), Preview (JSON tree or raw text), and Response (raw body) sub-tabs. Supports debounced URL/method/status search and entry count badge</li>
+    <li><strong>DevTools Cookies</strong> <span class="tag tag-new">NEW</span> &#8212; Chromium-style cookie viewer with a domain sidebar (per-domain counts and selection) and a sortable table with columns: Name, Value, Domain, Path, Expires/Max-Age, Size, HttpOnly, Secure, SameSite. Features debounced search by name/domain/value, copy <code>name=value</code>, delete individual cookies, clear all cookies for a domain or globally, refresh from store, and cookie count display. Session cookies show &#8220;Session&#8221;; expired cookies show &#8220;Expired&#8221;</li>
+    <li><strong>DevTools Footer Toggles</strong> <span class="tag tag-new">NEW</span> &#8212; Status bar footer buttons for Cookies, Console, and Network with active-state highlighting. Clicking an active tab closes the panel; clicking a different tab switches to it and opens the panel. Includes an SSL verification indicator (shield icon)</li>
+  </ul>
+  <h3>v2026.5.0</h3>
+  <ul>
+    <li><strong>Lazy History Loading</strong> <span class="tag tag-new">NEW</span> &#8212; History loads in pages of 50 entries with a &#8220;Show More&#8221; button for fast startup. Uses cursor-based pagination (timestamp cursor) to prevent skipped or duplicated entries as new requests are added</li>
+    <li><strong>Common Absent Response Headers</strong> <span class="tag tag-new">NEW</span> &#8212; A collapsible section below response headers lists 41 well-known HTTP headers that the server did not include (e.g., security headers, caching headers), each with a brief description. Respects the header filter</li>
+    <li><strong>Lazy Response Time Graph</strong> <span class="tag tag-new">NEW</span> &#8212; The Response Time Graph in the Info tab is now lazy-loaded for faster initial rendering</li>
+    <li><strong>Env Secret Masking in Autocomplete</strong> <span class="tag tag-new">NEW</span> &#8212; Secret environment variable values are displayed as <code>&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;</code> in the URL bar autocomplete dropdown instead of showing raw values</li>
+    <li><strong>Smart Env Variable Insertion</strong> <span class="tag tag-new">NEW</span> &#8212; When inserting an environment variable from the autocomplete dropdown, the closing <code>}}</code> is not doubled if it already exists after the cursor</li>
+    <li><strong>Cookie Real-Time Persistence</strong> <span class="tag tag-new">NEW</span> &#8212; Every cookie mutation (add, edit, delete) and every <code>Set-Cookie</code> header from HTTP responses is immediately persisted to the database</li>
+    <li><strong>Env Import Secret Preservation</strong> <span class="tag tag-new">NEW</span> &#8212; Importing a Postman environment now preserves the <code>type: "secret"</code> flag so secret variables remain masked after import</li>
+    <li><strong>Env Import Roundtrip Fix</strong> <span class="tag tag-new">NEW</span> &#8212; Export-all and re-import now works correctly; the importer reads both <code>variables</code> and <code>values</code> array formats for Postman compatibility</li>
+    <li><strong>JSON Linting</strong> <span class="tag tag-new">NEW</span> &#8212; Request body editor shows inline wavy underlines and gutter markers for malformed JSON, ignoring <code>{{variable}}</code> placeholders</li>
+    <li><strong>Indent Guides</strong> <span class="tag tag-new">NEW</span> &#8212; Vertical indentation markers in both request and response editors showing nesting depth for JSON, XML, and HTML structures</li>
+    <li><strong>Rectangular Selection</strong> <span class="tag tag-new">NEW</span> &#8212; Alt+drag for column selection in both editors, useful for copying aligned values from array responses</li>
+    <li><strong>Scroll Past End</strong> <span class="tag tag-new">NEW</span> &#8212; Both editors allow scrolling past the last line so it can sit at the center of the viewport for comfortable reading and editing</li>
+    <li><strong>JSON Hover Tooltip</strong> <span class="tag tag-new">NEW</span> &#8212; Hover over any JSON value in the response viewer to see a tooltip with the JSONPath, value type, and string length</li>
+    <li><strong>Custom Tab Size</strong> <span class="tag tag-new">NEW</span> &#8212; New Editor section in Settings with a tab size dropdown (2, 4, or 8 spaces). Affects indentation in both request body and response code editors</li>
+    <li><strong>Vim Keybindings</strong> <span class="tag tag-new">NEW</span> &#8212; Optional Vim-style modal editing for the request body editor, toggled in Settings &gt; Editor</li>
+    <li><strong>Active Line Highlight</strong> <span class="tag tag-new">NEW</span> &#8212; The cursor row and its line number gutter are subtly highlighted in both request and response editors for easier navigation</li>
+    <li><strong>CodeMirror 6 Response Viewer</strong> &#8212; Response body now displayed in a full CodeMirror 6 read-only editor with syntax highlighting, line numbers, code folding, bracket/tag matching, cursor navigation, and text selection with accent-themed selection colors</li>
+    <li><strong>CodeMirror 6 Request Body Editor</strong> &#8212; Request body editor upgraded to CodeMirror 6 with syntax highlighting, line numbers, code folding, bracket matching, and undo/redo history</li>
+    <li><strong>Search with Match Count</strong> &#8212; Cmd+F (Mac) / Ctrl+F opens an integrated CodeMirror search panel in both request and response editors with &#8220;X of Y&#8221; match counter, next/prev navigation, match case, regex, and by-word toggles (up to 999 matches)</li>
+    <li><strong>JSON Context Menu</strong> &#8212; Right-click in the response code viewer to Copy Path (JSONPath like <code>$.data[0].name</code>) or Copy Value at the cursor position</li>
+    <li><strong>Bracket &amp; Tag Matching</strong> &#8212; Matching brackets and XML/HTML tags highlighted with accent color when cursor is adjacent</li>
+    <li><strong>Search Panel Toggle</strong> &#8212; Magnifying glass icon in the response toolbar toggles the search panel; state syncs when switching between Beautify and Raw views</li>
+    <li><strong>Performance Optimizations</strong> <span class="tag tag-new">NEW</span> &#8212; Memoized derived state across components, eliminated redundant re-renders, batched state updates in collection runner, and reduced unnecessary effect re-runs</li>
+    <li><strong>Quick Search (&#8984;+K)</strong> <span class="tag tag-new">NEW</span> &#8212; Global fuzzy search dialog across all collections, requests by name/URL/method, with keyboard navigation (arrow keys + Enter), highlighted matches, and recent history display when no query is typed</li>
+    <li><strong>Collection Search &amp; Filter</strong> <span class="tag tag-new">NEW</span> &#8212; Inline search bar in the collections sidebar filters the entire tree (including nested folders and requests) by name, URL, or method with debounced input (150ms)</li>
+    <li><strong>Bulk Selection Mode</strong> <span class="tag tag-new">NEW</span> &#8212; Multi-select requests across collections using checkboxes for batch delete, move to another folder, or export operations</li>
+    <li><strong>History Filters</strong> <span class="tag tag-new">NEW</span> &#8212; Filter history entries by HTTP method (GET, POST, etc.) and response status (success/error) via a dropdown filter panel with active filter count badge</li>
+    <li><strong>Collection-Level Authentication</strong> <span class="tag tag-new">NEW</span> &#8212; Set default authentication (Bearer, Basic, API Key, OAuth 2.0) per collection in Collection Settings. Requests with &#8220;Inherit from Collection&#8221; auth type automatically use the collection&#8217;s auth configuration</li>
+    <li><strong>Auth Inheritance Preview</strong> <span class="tag tag-new">NEW</span> &#8212; When a request uses &#8220;Inherit from Collection&#8221;, the Auth tab shows a visual preview of the inherited auth type badge and masked credential fields</li>
+    <li><strong>Save Dialog Validation</strong> <span class="tag tag-new">NEW</span> &#8212; Request name validated (max 200 characters) with inline error messages and disabled confirm button on invalid input</li>
+    <li><strong>Cross-Origin Credential Stripping</strong> <span class="tag tag-new">NEW</span> &#8212; Cookie and Authorization headers are automatically stripped on cross-origin redirects during redirect chains to prevent credential leaks</li>
+    <li><strong>Import Error Feedback</strong> <span class="tag tag-new">NEW</span> &#8212; Postman collection import now provides descriptive error messages distinguishing between invalid JSON files and non-Postman collection files</li>
+    <li><strong>HAR Import</strong> <span class="tag tag-new">NEW</span> &#8212; Import HTTP Archive (HAR 1.2) files from browser DevTools or proxy tools. Extracts method, URL, query params, headers, body, and auth (Bearer/Basic). Filters transport headers, deduplicates by method+URL, and groups by origin when entries span multiple hosts</li>
+    <li><strong>+ New Dropdown</strong> <span class="tag tag-new">NEW</span> &#8212; Unified sidebar header button with dropdown menu offering three options: new Request, new Collection (creates and switches to collections tab), and new Environment (opens Environment Manager). Replaces the standalone &#8220;New Request&#8221; and &#8220;+ New collection&#8221; buttons</li>
+    <li><strong>Smart Save Default Name</strong> <span class="tag tag-new">NEW</span> &#8212; Save dialog pre-fills a URL-derived name like <code>GET /api/users</code> instead of the generic &#8220;New Request&#8221;. Custom names are preserved. Applied to both active request and history-to-collection save dialogs</li>
+    <li><strong>Splash Screen</strong> <span class="tag tag-new">NEW</span> &#8212; Theme-aware loading screen with animated accent bar; window hidden until content is ready for seamless startup without flash</li>
+    <li><strong>macOS Traffic Light Positioning</strong> <span class="tag tag-new">NEW</span> &#8212; Window controls aligned with sidebar header padding</li>
+    <li><strong>Response Panel Optimization</strong> <span class="tag tag-new">NEW</span> &#8212; Lazy JSON parsing only when needed; large responses (&gt;1 MB) skip expensive validation; improved memoization for diff view</li>
+    <li><strong>Bug Fixes</strong> &#8212; Fixed stale closures in response context menu, stabilized callback props to prevent unnecessary re-renders, improved timer cleanup on component unmount, and resolved effect dependency issues across multiple components</li>
+  </ul>
+  <h3>v2026.4.2</h3>
+  <ul>
+    <li><strong>NDJSON Response Display</strong> &#8212; Newline-delimited JSON responses auto-detected via first-line parse; displayed as separate collapsible records in tree view with per-record headers; beautify mode formats each record individually</li>
+    <li><strong>OpenAPI 3.0.3 Export</strong> &#8212; Right-click any collection folder and select &ldquo;Export as OpenAPI&rdquo; to generate an OpenAPI 3.0.3 JSON file with paths, methods, parameters, request bodies, security schemes (Bearer/Basic/API Key), tags from folders, and server URL from collection base URL</li>
+    <li><strong>Response Diff</strong> &#8212; Compare the current response against any saved example or clipboard content side-by-side. Features LCS-based line diff with color-coded highlighting (green=added, red=removed, yellow=changed), synchronized scroll, swap sides, and change summary stats</li>
+    <li><strong>API Doc Generator Improvements</strong> &#8212; Relative URLs now resolve against collection base URL; collection-level auth, description, and base URL included in generated docs; request descriptions rendered; dead code removed</li>
+  </ul>
+  <h3>v2026.4.1</h3>
+  <ul>
+    <li><strong>cURL Code Snippet</strong> &#8212; Generate cURL commands from the Code Generator dialog with shell syntax highlighting</li>
+    <li><strong>Response Time Graph</strong> &#8212; Bar chart in the Info tab showing response times for the last 20 requests to the same URL, with min/avg/P95/max stats, trend indicator, average reference line, and animated bars</li>
+    <li><strong>SVG Preview</strong> &#8212; SVG image responses rendered visually in the Preview tab, with Beautify mode for formatted XML source</li>
+    <li><strong>Version in Help Menu</strong> &#8212; App version displayed at the bottom of the Help menu</li>
+    <li><strong>UI Optimizations</strong> &#8212; Improved animation performance, lazy response body computation, and optimized tab session persistence</li>
+    <li><strong>API Documentation Generator</strong> &#8212; Right-click any collection folder and select &ldquo;Generate API Docs&rdquo; to export a full Markdown document with title, description, request count, table of contents, and per-request details (method, path, URL, auth, params, headers, body). Supports nested folders, <code>{{variable}}</code> preservation, and pipe-escaped tables</li>
+  </ul>
+  <h3>v2026.4.0</h3>
+  <ul>
+    <li><strong>OAuth 2.0</strong> &#8212; Full OAuth 2.0 support: Authorization Code (PKCE), Client Credentials, Password grants with auto-refresh</li>
+    <li><strong>WebSocket Tester</strong> &#8212; Connect to ws:// and wss:// endpoints, send/receive messages, custom headers, message filtering</li>
+    <li><strong>Request Chaining</strong> &#8212; Extract values from responses (body JSON path, headers, status) into chain variables for use in subsequent requests</li>
+    <li><strong>Copy As&#8230;</strong> &#8212; Context menu in collection and history items with submenu to copy as any of 11 code languages</li>
+    <li><strong>Collection Reorder Persistence</strong> &#8212; Drag &amp; drop ordering of collections and requests persisted via sort_order column</li>
+    <li><strong>Tab Session Persistence</strong> &#8212; Open tabs, request data, and responses restored on app restart</li>
+    <li><strong>Environment Colors &amp; Icons</strong> &#8212; 40 colors (8&#215;5 grid) and 40 emoji icons (8&#215;5 grid) for environment customization</li>
+    <li><strong>Sample Data Files</strong> &#8212; Download sample CSV/JSON files from the collection runner to understand the data file format</li>
+    <li><strong>Theme Flash Fix</strong> &#8212; Theme applied before page load via preload script, eliminating the white flash on dark theme</li>
+    <li><strong>Splash Screen</strong> &#8212; Animated app icon, gradient loader, and author credit on startup</li>
+    <li><strong>Sidebar Footer Menu</strong> &#8212; Quick access to Environments, Cookie Manager &amp; Settings</li>
+    <li><strong>Collection Runner</strong> &#8212; Batch-execute all requests with delay, iterations, retries, stop-on-failure</li>
+    <li><strong>Test Assertions</strong> &#8212; Pass/fail rules per request (status code, response time, body contains, header exists/equals, JSON path)</li>
+    <li><strong>Variable Extraction</strong> &#8212; Chain responses by extracting header or JSON values into variables for subsequent runner requests</li>
+    <li><strong>Data-Driven Runs</strong> &#8212; Import CSV/JSON data files to parameterize iterations</li>
+    <li><strong>Run History</strong> &#8212; Last 20 runs per collection persisted with timestamp, environment, and pass/fail stats</li>
+    <li><strong>Export Run Results</strong> &#8212; Download complete run reports as JSON with optional full response data</li>
+    <li><strong>Cookie Manager</strong> &#8212; View, search, add, edit, copy, and delete cookies grouped by domain</li>
+    <li><strong>Automatic Cookie Handling</strong> &#8212; Set-Cookie headers captured; matching cookies injected (RFC 6265)</li>
+    <li><strong>Cookie Persistence</strong> &#8212; Cookie jar saved to database and survives app restarts</li>
+    <li><strong>Code Generator</strong> &#8212; Generate code in 12 languages (cURL, JavaScript Fetch/Axios, Python, Go, PHP, Ruby, C#, Java, Swift, Rust, PowerShell)</li>
+    <li><strong>Collection Settings</strong> &#8212; Per-collection name, description, and request/folder statistics</li>
+    <li><strong>Request Examples</strong> &#8212; Save and manage multiple response examples per request</li>
+  </ul>
+  <h3>v1.1.1</h3>
+  <ul>
+    <li><strong>Cancel Request</strong> &#8212; Abort in-flight requests; Send button becomes a red Cancel button during loading</li>
+    <li><strong>Binary Response Detection</strong> &#8212; Broadened to all non-text content types (PDF, Office, archives, audio, video, fonts, etc.)</li>
+    <li><strong>Save Response to File</strong> &#8212; Download button in the response toolbar with 55+ MIME type mappings</li>
+    <li><strong>Header Autocomplete</strong> &#8212; Intelligent header name/value suggestions</li>
+    <li><strong>Form Data JSON/Text Toggle</strong> &#8212; Per-field value type toggle with inline beautify/minify</li>
+    <li><strong>XML Syntax Highlighting Fix</strong> &#8212; Fixed cascading regex corruption</li>
+    <li><strong>Request Panel Optimization</strong> &#8212; Improved rendering performance for the request editor</li>
+  </ul>
+  <h3>v1.1.0</h3>
+  <ul>
+    <li><strong>Toast Notifications</strong> &#8212; Non-blocking feedback for user actions</li>
+    <li><strong>Keyboard Shortcuts Overlay</strong> &#8212; Visual shortcut reference panel</li>
+    <li><strong>URL Autocomplete</strong> &#8212; Fuzzy-matched suggestions from history and collections</li>
+    <li><strong>Env Variable Autocomplete</strong> &#8212; <code>{{</code> trigger across all input fields</li>
+    <li><strong>Env Hover Preview</strong> &#8212; Tooltip preview of variable values in URL bar</li>
+    <li><strong>Bulk Edit Headers/Params</strong> &#8212; Plaintext editing mode</li>
+    <li><strong>JSON Beautify &amp; Minify</strong> &#8212; One-click body formatting</li>
+    <li><strong>Response Search Highlighting</strong> &#8212; Yellow match highlights with count</li>
+    <li><strong>Chrome-Style JSON Tree</strong> &#8212; Disclosure triangles, indent guides, lazy rendering</li>
+    <li><strong>Secret Variables</strong> &#8212; Per-variable masking in environment manager</li>
+    <li><strong>Duplicate Environment</strong> &#8212; Clone environments with one click</li>
+    <li><strong>cURL Export</strong> &#8212; Copy any request as a cURL command</li>
+  </ul>
+  <h3>v1.0.0</h3>
+  <ul>
+    <li>Initial release</li>
+    <li>HTTP/1.1 and HTTP/2 support with auto-negotiation</li>
+    <li>Tabbed interface with multiple simultaneous requests</li>
+    <li>Workspace with nested folder collections</li>
+    <li>Postman collection and environment import/export</li>
+    <li>Environment variables with <code>{{var}}</code> substitution</li>
+    <li>Authentication: Bearer, Basic, API Key</li>
+    <li>Body types: JSON, XML, Text, Form, Multipart</li>
+    <li>cURL import with auto-detection</li>
+    <li>Response viewer with syntax highlighting</li>
+    <li>Dark and Light themes</li>
+    <li>Request history with replay</li>
+    <li>Configurable settings (timeout, SSL, redirects, limits)</li>
+  </ul>
+  <a class="back-to-top" href="#top">&#8593; Top</a>
+
+  <script>
+  (function() {
+    const contents = document.querySelector('.toc-columns');
+    contents.style.setProperty('--toc-rows', Math.ceil(contents.children.length / 2));
+    const input = document.getElementById('doc-search-input');
+    const info = document.getElementById('doc-search-info');
+    const clearBtn = document.getElementById('doc-search-clear');
+    const prevBtn = document.getElementById('doc-search-prev');
+    const nextBtn = document.getElementById('doc-search-next');
+    let debounceTimer = null;
+    let highlights = [];
+    let currentIdx = -1;
+
+    const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+    input.placeholder = isMac ? 'Search documentation... (⌘F)' : 'Search documentation... (Ctrl+F)';
+
+    function escapeRegExp(s) {
+      return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function clearHighlights() {
+      for (const el of highlights) {
+        const parent = el.parentNode;
+        if (parent) {
+          parent.replaceChild(document.createTextNode(el.textContent), el);
+          parent.normalize();
+        }
+      }
+      highlights = [];
+    }
+
+    function highlightText(node, regex) {
+      if (node.nodeType === 3) {
+        const match = regex.exec(node.textContent);
+        if (match) {
+          const span = document.createElement('span');
+          span.className = 'search-highlight';
+          const mid = node.splitText(match.index);
+          mid.splitText(match[0].length);
+          span.appendChild(mid.cloneNode(true));
+          mid.parentNode.replaceChild(span, mid);
+          highlights.push(span);
+          return 1;
+        }
+      } else if (node.nodeType === 1 && !/(script|style|input)/i.test(node.tagName) && !node.classList.contains('search-highlight') && !node.classList.contains('doc-search') && !node.classList.contains('toc')) {
+        const children = Array.from(node.childNodes);
+        for (const child of children) {
+          highlightText(child, regex);
+        }
+      }
+      return 0;
+    }
+
+    function getSections() {
+      return Array.from(document.querySelectorAll('h2'));
+    }
+
+    function showAll() {
+      for (const el of document.querySelectorAll('.search-hidden')) {
+        el.classList.remove('search-hidden');
+      }
+    }
+
+    function updateNav() {
+      const hasMatches = highlights.length > 0;
+      prevBtn.style.display = hasMatches ? '' : 'none';
+      nextBtn.style.display = hasMatches ? '' : 'none';
+      prevBtn.disabled = !hasMatches;
+      nextBtn.disabled = !hasMatches;
+      // Remove active style from all, add to current
+      for (const h of highlights) h.style.outline = '';
+      if (hasMatches && currentIdx >= 0 && currentIdx < highlights.length) {
+        highlights[currentIdx].style.outline = '2px solid var(--accent)';
+      }
+    }
+
+    function goToMatch(idx) {
+      if (highlights.length === 0) return;
+      currentIdx = ((idx % highlights.length) + highlights.length) % highlights.length;
+      updateNav();
+      highlights[currentIdx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+      info.textContent = (currentIdx + 1) + ' / ' + highlights.length;
+    }
+
+    function doSearch(query) {
+      clearHighlights();
+      showAll();
+      info.textContent = '';
+      currentIdx = -1;
+      clearBtn.style.display = query ? '' : 'none';
+      prevBtn.style.display = 'none';
+      nextBtn.style.display = 'none';
+
+      if (!query || query.length < 2) return;
+
+      const regex = new RegExp(escapeRegExp(query), 'gi');
+      const sections = getSections();
+      let visibleSections = 0;
+
+      // Determine which sections have matches
+      for (const h2 of sections) {
+        let hasMatch = false;
+        const sectionNodes = [h2];
+
+        let next = h2.nextElementSibling;
+        while (next && next.tagName !== 'H2') {
+          sectionNodes.push(next);
+          next = next.nextElementSibling;
+        }
+
+        for (const node of sectionNodes) {
+          if (node.textContent.toLowerCase().includes(query.toLowerCase())) {
+            hasMatch = true;
+            break;
+          }
+        }
+
+        if (!hasMatch) {
+          for (const node of sectionNodes) {
+            node.classList.add('search-hidden');
+          }
+        } else {
+          visibleSections++;
+        }
+      }
+
+      // Highlight matches in visible content
+      highlightText(document.body, regex);
+
+      if (highlights.length > 0) {
+        goToMatch(0);
+      } else {
+        info.textContent = 'No matches found';
+      }
+    }
+
+    input.addEventListener('input', function() {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => doSearch(input.value.trim()), 200);
+    });
+
+    clearBtn.addEventListener('click', function() {
+      input.value = '';
+      doSearch('');
+      input.focus();
+    });
+
+    document.querySelector('.toc').addEventListener('click', function(event) {
+      if (!event.target.closest('a[href^="#"]')) return;
+      clearTimeout(debounceTimer);
+      input.value = '';
+      doSearch('');
+    });
+
+    prevBtn.addEventListener('click', function() { goToMatch(currentIdx - 1); });
+    nextBtn.addEventListener('click', function() { goToMatch(currentIdx + 1); });
+
+    input.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        input.value = '';
+        doSearch('');
+        input.blur();
+      } else if (e.key === 'Enter' && highlights.length > 0) {
+        e.preventDefault();
+        goToMatch(e.shiftKey ? currentIdx - 1 : currentIdx + 1);
+      }
+    });
+
+    // Ctrl+F / Cmd+F focuses search
+    document.addEventListener('keydown', function(e) {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'f') {
+        e.preventDefault();
+        input.focus();
+        input.select();
+      }
+    });
+  })();
+  </script>
+</body>
+</html>
